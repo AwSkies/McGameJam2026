@@ -1,9 +1,128 @@
+using System;
+using UnityEditor.Rendering;
 using UnityEngine;
 
 public class PlayerInteraction : MonoBehaviour
 {
+    public Tool tool;
+    public Transform player, rightHandContainer, leftHandContainer, playerCam;
+
+    public float pickUpRange;
+
+    public bool lHandFull;
+    public bool rHandFull;
+
+
+    private @PlayerControls controls;
+
+    private void Start()
+    {
+        //Bind controls
+        controls = new @PlayerControls();
+
+        
+    }
+
+    private void Awake()
+    {
+        
+
+    }
     void Update()
     {
         // TODO: Pick up item if being looked at and press interact button (E)
+        controls.Player.LeftHand.performed += ctx =>
+        {
+            Debug.Log("bingus");
+            // {
+                
+            // }
+            /*
+            if (ctx.Interaction is Press)
+            {
+                if (Physics.Raycast(playerCam.position, playerCam.forward,
+                    out RaycastHit raycastHit, pickUpRange))
+                {
+                    if (!lHandFull)
+                    {
+                        PickUpLeft();
+                    }
+                    else
+                    {
+                        SwingLeft();
+                    }
+
+                }
+            }
+            if (ctx.Interaction is Hold)
+            {
+                if (lHandFull)
+                {
+                    DropLeft();
+                }
+            }
+            else
+            {
+                SwingLeft();
+            }
+            */
+        };
+        controls.Player.RightHand.performed += ctx =>
+        {
+            /*
+            if (ctx.Interaction is Press)
+            {
+                if (Physics.Raycast(playerCam.position, playerCam.forward,
+                    out RaycastHit raycastHit, pickUpRange))
+                {
+                    if (!rHandFull)
+                    {
+                        PickUpRight();
+                    }
+                    else
+                    {
+                        SwingLeft();
+                    }
+
+                }
+            }
+            if (ctx.Interaction is Hold)
+            {
+                if (rHandFull)
+                {
+                    DropRight();
+                }
+            }
+            else
+            {
+                SwingRight();
+            }
+            */
+        };
+    }
+
+    private void PickUpLeft()
+    {
+        Debug.Log("Lhand Pickup");
+    }
+    private void PickUpRight()
+    {
+        Debug.Log("Rhand Pickup");
+    }
+    private void DropLeft()
+    {
+        Debug.Log("Lhand Dropped");
+    }
+    private void DropRight()
+    {
+        Debug.Log("Rhand Dropped");
+    }
+    private void SwingLeft()
+    {
+        Debug.Log("Lhand Punch");
+    }
+    private void SwingRight()
+    {
+        Debug.Log("Rhand Punch");
     }
 }
