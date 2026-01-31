@@ -44,8 +44,10 @@ public abstract class Tool : MonoBehaviour
         heldBasepoint = basepoint;
         
         held = true;
+        // Transform tool to held basepoint, facing the correct direction
         transform.parent = parentTransform;
         transform.localPosition = heldBasepoint;
+        transform.localEulerAngles = Vector3.zero;
     }
 
     public void Windup(float amount)
