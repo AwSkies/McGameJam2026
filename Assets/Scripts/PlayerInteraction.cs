@@ -2,8 +2,25 @@ using UnityEngine;
 
 public class PlayerInteraction : MonoBehaviour
 {
-    void Update()
+    [SerializeField]
+    private Transform camera;
+
+    [SerializeField]
+    private float pickupDistance;
+    
+    private @PlayerControls controls;
+
+    void Start()
     {
-        // TODO: Pick up item if being looked at and press interact button (E)
+        controls = new @PlayerControls();
+        controls.Player.Interact.performed += ctx =>
+        {
+            Physics.Raycast(camera.position, camera.forward, out RaycastHit hit);
+            Item item = hit.collider.GetComponent<Item>();
+            if (item != null)
+            {
+                // TODO: add `item.points` to score
+            }
+        };
     }
 }
