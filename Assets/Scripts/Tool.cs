@@ -8,6 +8,8 @@ public abstract class Tool : MonoBehaviour
 
     private Rigidbody rb;
 
+    private bool held;
+    private Transform heldTransform;
     private float windupAmount;
     protected bool attacking;
 
@@ -17,6 +19,12 @@ public abstract class Tool : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+    }
+
+    public void PickUp(Vector3 basepoint, Transform transform)
+    {
+        // TODO: Child to transform
+        // TODO: Transform local position to basepoint
     }
 
     public void Windup(float amount)
@@ -29,6 +37,7 @@ public abstract class Tool : MonoBehaviour
     {
         // TODO: Cancel windup if windup isn't held for long enough
         attacking = true;
+        // TODO: Unchild to heldTransform
         // TODO: Apply force to object based on windup amount
     }
 
