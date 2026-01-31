@@ -1,9 +1,10 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public abstract class Tool : MonoBehaviour
 {
     [SerializeField]
-    public float knockback;
+    private float knockback;
 
     private Rigidbody rb;
 
