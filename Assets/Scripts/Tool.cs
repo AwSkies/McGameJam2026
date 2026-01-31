@@ -31,6 +31,8 @@ public abstract class Tool : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         attacking = false;
+        held = false;
+        thrown = false;
     }
 
     public void PickUp(Vector3 basepoint, Transform parentTransform)
