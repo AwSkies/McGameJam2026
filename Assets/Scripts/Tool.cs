@@ -32,6 +32,7 @@ public abstract class Tool : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        charging = false;
         attacking = false;
         held = false;
         thrown = false;
@@ -67,24 +68,26 @@ public abstract class Tool : MonoBehaviour
         charging = true;
     }
 
-    public void Throw(Vector3 direction)
+    public bool Throw(Vector3 direction)
     {
         if (!charging)
-            return;
+            return false;
+
+        charging = false;
 
         // Cancel windup if not held for long enough
         if (windupAmount < windupThreshold)
         {
             // Return to basepoint
             transform.localPosition = heldBasepoint;
-            return;
+            return false;
         }
 
-        charging = false;
         attacking = true;
         thrown = true;
         transform.parent = null;
         rb.AddForce(baseThrowForce * Mathf.Clamp(windupAmount / windupMax, 0, 1) * direction.normalized);
+        return true;
     }
 
     void OnCollisionEnter(Collision collision)
