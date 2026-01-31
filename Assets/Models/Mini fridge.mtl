@@ -1,8 +1,4 @@
 # Made in Blockbench 5.0.7
-newmtl m_6a293cc5-810d-e002-b7a0-3f2af553242e
-map_Kd texture.png
-newmtl m_08d3138e-6fc4-38a7-828c-76904d125d57
-map_Kd texture.png
-newmtl m_925f48a3-488c-b2a9-3507-cdacb3756d2a
-map_Kd texture.png
+newmtl m_eb18d8c8-47cf-96a5-d6f9-26cea39af8ad
+map_Kd Mini fridge texture.png
 newmtl none
