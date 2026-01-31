@@ -2,9 +2,15 @@ using UnityEngine;
 
 public class StartMenu : MonoBehaviour
 {
-    // Make sure to drag your UI Panel into this slot in the Inspector
-    public GameObject startMenu; 
+    public AudioMixer audioMixer; 
 
+    // Menu References
+    public GameObject startMenu; 
+    public GameObject optionMenu;
+
+    private bool isPaused = false;
+
+    
     void Start()
     {
         // Pause the game immediately upon starting
@@ -18,16 +24,55 @@ public class StartMenu : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        // Listen for the Escape key every frame
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (isPaused)
+            {
+                ResumeGame();
+            }
+            else
+            {
+                PauseGame();
+            }
+        }
+    }
+
     public void ResumeGame()
     {
         Time.timeScale = 1f; // Resume normal time
+        isPaused = false;
+        
 
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
 
+
         if (startMenu != null)
         {
             startMenu.SetActive(false); // Hide the start menu
+        }
+
+        if (optionMenu != null)
+        {
+            optionMenu.SetActive(false);
+        }
+    }
+
+    public void PauseGame()
+    {
+        isPaused = true;
+        Time.timeScale = 0f; // Freeze time
+
+        if (optionMenu != null)
+        {
+            optionMenu.SetActive(true); // Show the menu
+            
+            // Optional: Unlock cursor so player can click buttons
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
     }
 
@@ -43,5 +88,23 @@ public class StartMenu : MonoBehaviour
         #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
         #endif
+    }
+
+    public void SetVolume(float volume)
+    {
+        // Logarithmic conversion is better for audio sliders (Slider value -80 to 0)
+        // or simple linear if your mixer is set up that way.
+        audioMixer.SetFloat("MasterVolume", volume); 
+    }
+
+    public void SetQuality(int qualityIndex)
+    {
+        // 0 = Low, 1 = Medium, 2 = High, etc. (Matches Project Settings > Quality)
+        QualitySettings.SetQualityLevel(qualityIndex);
+    }
+
+    public void SetFullscreen(bool isFullscreen)
+    {
+        Screen.fullScreen = isFullscreen;
     }
 }
