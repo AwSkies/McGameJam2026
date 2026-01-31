@@ -100,15 +100,12 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
         //Set horizontal rotationt to follow main camera. Probably use this for vertical aiming
         if (Camera.main != null)
         {
             float cameraYaw = Camera.main.transform.eulerAngles.y;
             transform.rotation = Quaternion.Euler(0, cameraYaw, 0);
         }
-
-        #region //UI, Feel free to remove the region.
 
         moved = player.position - lastPos;
         lastPos = player.position;
@@ -119,8 +116,6 @@ public class PlayerMovement : MonoBehaviour
 
 
         ModulasSpeed = Mathf.Sqrt(PlayerVel.z * PlayerVel.z + PlayerVel.x * PlayerVel.x);
-
-        #endregion
 
         IsGrounded = Physics.CheckSphere(GroundCheck.position, GroundDistance, GroundMask);
 
@@ -144,6 +139,9 @@ public class PlayerMovement : MonoBehaviour
 
         jumpButtonPressedThisFrame = false;
     }
+
+    #region Movement
+
     public void SetMovementDir()
     {
         Vector2 move = controls.Player.Move.ReadValue<Vector2>();
@@ -325,4 +323,18 @@ public class PlayerMovement : MonoBehaviour
             playerVelocity.z *= newspeed;
         }
     }
+
+    #endregion
+
+    #region Weapons
+
+
+    
+    #endregion
+
+    #region Items
+
+
+
+    #endregion
 }
