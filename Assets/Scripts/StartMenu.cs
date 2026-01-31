@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Audio; // Required for AudioMixer
+using UnityEngine.UI;    // Required for UI elements like Sliders/Toggles
 
 public class StartMenu : MonoBehaviour
 {
@@ -8,11 +10,15 @@ public class StartMenu : MonoBehaviour
     public GameObject startMenu; 
     public GameObject optionMenu;
 
-    private bool isPaused = false;
+    private @PlayerControls controls;
 
-    
-    void Start()
+
+    private bool isPaused = true;
+
+    private void Awake()
     {
+        InitControls();
+
         // Pause the game immediately upon starting
         Time.timeScale = 0f;
         Cursor.visible = true;
@@ -22,33 +28,20 @@ public class StartMenu : MonoBehaviour
         {
             startMenu.SetActive(true);
         }
-    }
 
-    void Update()
-    {
-        // Listen for the Escape key every frame
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (optionMenu != null)
         {
-            if (isPaused)
-            {
-                ResumeGame();
-            }
-            else
-            {
-                PauseGame();
-            }
+            optionMenu.SetActive(false);
         }
     }
 
     public void ResumeGame()
     {
-        Time.timeScale = 1f; // Resume normal time
         isPaused = false;
+        Time.timeScale = 1f; // Resume normal time
         
-
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
-
 
         if (startMenu != null)
         {
@@ -65,6 +58,8 @@ public class StartMenu : MonoBehaviour
     {
         isPaused = true;
         Time.timeScale = 0f; // Freeze time
+
+        Debug.Log("Game Paused");
 
         if (optionMenu != null)
         {
@@ -88,6 +83,25 @@ public class StartMenu : MonoBehaviour
         #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
         #endif
+    }
+
+    public void ToggleGame()
+    {
+            if (isPaused == true)
+            {
+                ResumeGame();
+            }
+            else
+            {
+                PauseGame();
+            }
+    }
+
+    private void InitControls()
+    {
+        controls = new @PlayerControls();
+        controls.Player.Menu.Enable();
+        controls.Player.Menu.performed += ctx => ToggleGame();
     }
 
     public void SetVolume(float volume)
