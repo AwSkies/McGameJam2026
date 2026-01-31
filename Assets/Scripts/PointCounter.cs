@@ -23,16 +23,9 @@ public class PointCounter : MonoBehaviour
         }
     }
 
-    private @PlayerControls controls;
-
-
     // Initialize the Singleton in Awake
     private void Awake()
     {
-        controls = new @PlayerControls();
-        controls.Player.Points.Enable();
-        controls.Player.Points.performed += ctx => AddScore(10); // Example: Add 10 points when the Points action is performed
-
         // If an instance already exists and it's not this one, destroy this one.
         // This enforces that only one PointCounter exists at a time.
         if (Instance != null && Instance != this)
