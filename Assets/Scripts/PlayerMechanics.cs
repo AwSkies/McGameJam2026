@@ -15,8 +15,7 @@ public class PlayerMechanics : MonoBehaviour
 
     private Tool[] tools = new Tool[2];
 
-    public Tool tool;
-    public Transform player, rightHandContainer, leftHandContainer, playerCam;
+    public Transform player, playerCam;
 
     public float pickUpRange;
 
@@ -92,6 +91,7 @@ public class PlayerMechanics : MonoBehaviour
                 //Swing fist
                 tools[index].Use();
             }
+
             performed = false;
         }
     }
@@ -106,6 +106,9 @@ public class PlayerMechanics : MonoBehaviour
     {
         spawnAndPickupFist(0);
         spawnAndPickupFist(1);
+
+        handsFull[0] = false;
+        handsFull[1] = false;
     }
 
     private void Awake()
