@@ -1,10 +1,11 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 
 public class PlayerMechanics : MonoBehaviour
 {
     private @PlayerControls controls;
-    
+
     [SerializeField]
     private Transform leftHandPosition;
     [SerializeField]
@@ -21,86 +22,90 @@ public class PlayerMechanics : MonoBehaviour
     public bool lHandFull;
     public bool rHandFull;
 
-    private void Start()
-    {
-        //Bind controls
-        controls = new @PlayerControls();
+    private void OnEnable() => controls.Enable();
+    private void OnDisable() => controls.Disable();
 
-        
+    private void OnLeftStarted(InputAction.CallbackContext ctx)
+    {
+        Debug.Log("Left hand started");
+        if (lHandFull)
+        {
+            // TODO: Call tool wind up
+        }
     }
 
-    private void Awake()
+    private void OnLeftCanceled(InputAction.CallbackContext ctx)
     {
-         // TODO: Pick up item if being looked at and press interact button (E)
-        controls.Player.LeftHand.performed += ctx =>
+        Debug.Log("Left hand canceled");
+        if (Physics.Raycast(playerCam.position, playerCam.forward, out RaycastHit raycastHit, pickUpRange))
         {
-
-            if (ctx.interaction is PressInteraction)
+            if (!lHandFull)
             {
-                if (Physics.Raycast(playerCam.position, playerCam.forward,
-                    out RaycastHit raycastHit, pickUpRange))
-                {
-                    if (!lHandFull)
-                    {
-                        PickUpLeft();
-                    }
-                    else
-                    {
-                        SwingLeft();
-                    }
-
-                }
-            }
-            if (ctx.interaction is HoldInteraction)
-            {
-                if (lHandFull)
-                {
-                    DropLeft();
-                }
+                PickUpLeft();
             }
             else
             {
                 SwingLeft();
             }
-            
-        };
-        controls.Player.RightHand.performed += ctx =>
-        {
-            /*
-            if (ctx.Interaction is Press)
-            {
-                if (Physics.Raycast(playerCam.position, playerCam.forward,
-                    out RaycastHit raycastHit, pickUpRange))
-                {
-                    if (!rHandFull)
-                    {
-                        PickUpRight();
-                    }
-                    else
-                    {
-                        SwingLeft();
-                    }
 
-                }
-            }
-            if (ctx.Interaction is Hold)
+        }
+    }
+
+    private void OnLeftPerformed(InputAction.CallbackContext ctx)
+    {
+        Debug.Log("Left hand performed");
+        if (lHandFull)
+        {
+            DropLeft();
+        }
+    }
+
+    private void OnRightStarted(InputAction.CallbackContext ctx)
+    {
+        Debug.Log("Right hand started");
+        if (rHandFull)
+        {
+            // TODO: Call tool wind up
+        }
+    }
+
+    private void OnRightCanceled(InputAction.CallbackContext ctx)
+    {
+        Debug.Log("Right hand canceled");
+        if (Physics.Raycast(playerCam.position, playerCam.forward, out RaycastHit raycastHit, pickUpRange))
+        {
+            if (!rHandFull)
             {
-                if (rHandFull)
-                {
-                    DropRight();
-                }
+                PickUpRight();
             }
             else
             {
-                SwingRight();
+                SwingLeft();
             }
-            */
-        };
 
+        }
     }
-    void Update()
+
+    private void OnRightPerformed(InputAction.CallbackContext ctx)
     {
-       
+        Debug.Log("Right hand performed");
+        if (rHandFull)
+        {
+            DropRight();
+        }
+    }
+
+    private void Awake()
+    {
+        //Bind controls
+        controls = new @PlayerControls();
+
+        controls.Player.LeftHand.started += OnLeftStarted;
+        controls.Player.LeftHand.canceled += OnLeftCanceled;
+        controls.Player.LeftHand.performed += OnLeftPerformed;
+        controls.Player.RightHand.started += OnRightStarted;
+        controls.Player.RightHand.canceled += OnRightCanceled;
+        controls.Player.RightHand.performed += OnRightPerformed;
     }
 
     private void PickUpLeft()
