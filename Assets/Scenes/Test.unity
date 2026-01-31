@@ -352,13 +352,13 @@ MonoBehaviour:
   leftHandPosition: {fileID: 0}
   rightHandPosition: {fileID: 0}
   tool: {fileID: 0}
-  player: {fileID: 0}
+  player: {fileID: 744527486}
   rightHandContainer: {fileID: 0}
   leftHandContainer: {fileID: 0}
-  playerCam: {fileID: 0}
-  pickUpRange: 0
-  lHandFull: 0
-  rHandFull: 0
+  playerCam: {fileID: 871723753}
+  pickUpRange: 50
+  handsFull: 0000
+  performed: 0
 --- !u!1 &871723748
 GameObject:
   m_ObjectHideFlags: 0

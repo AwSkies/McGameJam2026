@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
@@ -11,125 +12,84 @@ public class PlayerMechanics : MonoBehaviour
     [SerializeField]
     private Transform rightHandPosition;
 
-    private Tool rightHand;
-    private Tool leftHand;
+    private Tool [] tools = new Tool[2];
 
     public Tool tool;
     public Transform player, rightHandContainer, leftHandContainer, playerCam;
 
     public float pickUpRange;
 
-    public bool lHandFull;
-    public bool rHandFull;
+    public bool [] handsFull = new bool[2];
+
+    public bool performed = false;
 
     private void OnEnable() => controls.Enable();
     private void OnDisable() => controls.Disable();
 
-    private void OnLeftStarted(InputAction.CallbackContext ctx)
+    private void ClickStarted(InputAction.CallbackContext ctx, int index)
     {
-        Debug.Log("Left hand started");
-        if (lHandFull)
-        {
-            // TODO: Call tool wind up
-        }
+
     }
 
-    private void OnLeftCanceled(InputAction.CallbackContext ctx)
+    private void ClickCanceled(InputAction.CallbackContext ctx, int index)
     {
-        Debug.Log("Left hand canceled");
-        if (Physics.Raycast(playerCam.position, playerCam.forward, out RaycastHit raycastHit, pickUpRange))
-        {
-            if (!lHandFull)
+
+            if (performed == false)
             {
-                PickUpLeft();
+                if (handsFull[index] == false)
+                {
+                    Swing(index);
+                }
+                else if (Physics.Raycast(playerCam.position, playerCam.forward, out RaycastHit raycastHit, pickUpRange))
+                {
+                    PickUp(index);
+                }
+                else
+                {
+                    Swing(index);
+                }
             }
             else
             {
-                SwingLeft();
+                Drop(index);
+                performed = false;
             }
-
-        }
     }
 
-    private void OnLeftPerformed(InputAction.CallbackContext ctx)
+    private void ClickPerformed(InputAction.CallbackContext ctx, int index)
     {
-        Debug.Log("Left hand performed");
-        if (lHandFull)
-        {
-            DropLeft();
-        }
+        performed = true;
+
     }
 
-    private void OnRightStarted(InputAction.CallbackContext ctx)
-    {
-        Debug.Log("Right hand started");
-        if (rHandFull)
-        {
-            // TODO: Call tool wind up
-        }
-    }
-
-    private void OnRightCanceled(InputAction.CallbackContext ctx)
-    {
-        Debug.Log("Right hand canceled");
-        if (Physics.Raycast(playerCam.position, playerCam.forward, out RaycastHit raycastHit, pickUpRange))
-        {
-            if (!rHandFull)
-            {
-                PickUpRight();
-            }
-            else
-            {
-                SwingLeft();
-            }
-
-        }
-    }
-
-    private void OnRightPerformed(InputAction.CallbackContext ctx)
-    {
-        Debug.Log("Right hand performed");
-        if (rHandFull)
-        {
-            DropRight();
-        }
-    }
 
     private void Awake()
     {
         //Bind controls
         controls = new @PlayerControls();
 
-        controls.Player.LeftHand.started += OnLeftStarted;
-        controls.Player.LeftHand.canceled += OnLeftCanceled;
-        controls.Player.LeftHand.performed += OnLeftPerformed;
-        controls.Player.RightHand.started += OnRightStarted;
-        controls.Player.RightHand.canceled += OnRightCanceled;
-        controls.Player.RightHand.performed += OnRightPerformed;
+        
+
+        //controls.Player.LeftHand.started += ctx => ClickStarted(ctx, 0);
+        controls.Player.LeftHand.canceled += ctx => ClickCanceled(ctx, 0);
+        controls.Player.LeftHand.performed += ctx => ClickPerformed(ctx, 0);
+        //controls.Player.RightHand.started += ctx => ClickStarted(ctx, 1);
+        controls.Player.RightHand.canceled += ctx => ClickCanceled(ctx, 1);
+        controls.Player.RightHand.performed += ctx => ClickPerformed(ctx, 1);
     }
 
-    private void PickUpLeft()
+    private void PickUp(int index)
     {
-        Debug.Log("Lhand Pickup");
+        Debug.Log(index + " Pickup");
     }
-    private void PickUpRight()
+
+    private void Drop(int index)
     {
-        Debug.Log("Rhand Pickup");
+        Debug.Log(index + " Dropped");
     }
-    private void DropLeft()
+
+    private void Swing(int index)
     {
-        Debug.Log("Lhand Dropped");
-    }
-    private void DropRight()
-    {
-        Debug.Log("Rhand Dropped");
-    }
-    private void SwingLeft()
-    {
-        Debug.Log("Lhand Punch");
-    }
-    private void SwingRight()
-    {
-        Debug.Log("Rhand Punch");
+        Debug.Log(index + " Punch");
     }
 }
