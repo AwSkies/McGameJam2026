@@ -13,9 +13,9 @@ FBXHeaderExtension:  {
 		Month: 1
 		Day: 31
 		Hour: 13
-		Minute: 19
-		Second: 4
-		Millisecond: 820
+		Minute: 40
+		Second: 8
+		Millisecond: 722
 	}
 	Creator: "Blockbench 5.0.7"
 	SceneInfo: "SceneInfo::GlobalInfo", "UserData" {
@@ -49,7 +49,7 @@ FBXHeaderExtension:  {
 	}
 }
 FileId: "iVFoobar"
-CreationTime: "2026-01-31 18:19:04:820"
+CreationTime: "2026-01-31 18:40:08:722"
 Creator: "Made with Blockbench"
 GlobalSettings:  {
 	Version: 1000
@@ -78,7 +78,7 @@ GlobalSettings:  {
 
 Documents:  {
 	Count: 1
-	Document: 1303621510 {
+	Document: 1328163965 {
 		Scene: "Scene"
 		Properties70:  {
 			P: "SourceObject", "object", "", ""
@@ -268,7 +268,7 @@ Definitions:  {
 ;------------------------------------------------------------------
 
 Objects:  {
-	Model: 76175186, "Model::cylinder", "Mesh" {
+	Model: 71395696, "Model::cylinder", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -283,7 +283,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 75459092, "Geometry::cylinder", "Mesh" {
+	Geometry: 79591561, "Geometry::cylinder", "Mesh" {
 		Vertices: *78 {
 			a: 8.515915245704326e-16,12.5,8.515915245704326e-16,8.515915245704326e-16,37.5,8.515915245704326e-16,15.07214207425065,12.5,56.25,15.07214207425065,37.5,56.25,41.17785792574934,12.5,41.17785792574935,41.17785792574934,37.5,41.17785792574935,56.25,12.5,15.07214207425065,56.25,37.5,15.07214207425065,56.25,12.5,-15.072142074250651,56.25,37.5,-15.072142074250651,41.17785792574935,12.5,-41.17785792574934,41.17785792574935,37.5,-41.17785792574934,15.072142074250666,12.5,-56.249999999999986,15.072142074250666,37.5,-56.249999999999986,-15.072142074250625,12.5,-56.25,-15.072142074250625,37.5,-56.25,-41.17785792574934,12.5,-41.17785792574935,-41.17785792574934,37.5,-41.17785792574935,-56.249999999999986,12.5,-15.07214207425064,-56.249999999999986,37.5,-15.07214207425064,-56.25,12.5,15.072142074250625,-56.25,37.5,15.072142074250625,-41.17785792574935,12.5,41.17785792574934,-41.17785792574935,37.5,41.17785792574934,-15.072142074250644,12.5,56.25,-15.072142074250644,37.5,56.25
 		}
@@ -334,7 +334,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 71256814, "Model::cylinder_1", "Mesh" {
+	Model: 79811441, "Model::cylinder_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -349,7 +349,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 79983898, "Geometry::cylinder_1", "Mesh" {
+	Geometry: 77768154, "Geometry::cylinder_1", "Mesh" {
 		Vertices: *78 {
 			a: 3.0839528461809903e-16,18.75,3.0839528461809903e-16,3.0839528461809903e-16,31.25,3.0839528461809903e-16,13.397459621556132,18.75,50,13.397459621556132,31.25,50,36.602540378443855,18.75,36.60254037844386,36.602540378443855,31.25,36.60254037844386,50,18.75,13.397459621556132,50,31.25,13.397459621556132,50,18.75,-13.397459621556138,50,31.25,-13.397459621556138,36.60254037844386,18.75,-36.602540378443855,36.60254037844386,31.25,-36.602540378443855,13.397459621556148,18.75,-49.999999999999986,13.397459621556148,31.25,-49.999999999999986,-13.397459621556113,18.75,-50,-13.397459621556113,31.25,-50,-36.602540378443855,18.75,-36.60254037844388,-36.602540378443855,31.25,-36.60254037844388,-49.999999999999986,18.75,-13.397459621556123,-49.999999999999986,31.25,-13.397459621556123,-50,18.75,13.39745962155611,-50,31.25,13.39745962155611,-36.60254037844388,18.75,36.602540378443855,-36.60254037844388,31.25,36.602540378443855,-13.397459621556127,18.75,50,-13.397459621556127,31.25,50
 		}
@@ -400,7 +400,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 73159123, "Model::mesh", "Mesh" {
+	Model: 74853839, "Model::mesh", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -415,7 +415,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 74078135, "Geometry::mesh", "Mesh" {
+	Geometry: 71931361, "Geometry::mesh", "Mesh" {
 		Vertices: *24 {
 			a: 75,6.25,6.25,75,6.25,-6.25,75,0,6.25,75,0,-6.25,-75,6.25,6.25,-75,6.25,-6.25,-75,0,6.25,-75,0,-6.25
 		}
@@ -466,7 +466,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 75576629, "Model::cylinder_2", "Mesh" {
+	Model: 71298446, "Model::cylinder_2", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -481,7 +481,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 70715350, "Geometry::cylinder_2", "Mesh" {
+	Geometry: 75653251, "Geometry::cylinder_2", "Mesh" {
 		Vertices: *78 {
 			a: 1.1827660063478229e-16,18.75,9.462128050782583e-17,1.1827660063478229e-16,31.25,9.462128050782583e-17,2.0933530658681456,18.75,6.25,2.0933530658681456,31.25,6.25,5.719146934131853,18.75,4.575317547305483,5.719146934131853,31.25,4.575317547305483,7.8125,18.75,1.6746824526945165,7.8125,31.25,1.6746824526945165,7.8125,18.75,-1.6746824526945168,7.8125,31.25,-1.6746824526945168,5.719146934131854,18.75,-4.575317547305483,5.719146934131854,31.25,-4.575317547305483,2.0933530658681474,18.75,-6.249999999999998,2.0933530658681474,31.25,-6.249999999999998,-2.093353065868142,18.75,-6.25,-2.093353065868142,31.25,-6.25,-5.719146934131853,18.75,-4.575317547305483,-5.719146934131853,31.25,-4.575317547305483,-7.812499999999998,18.75,-1.6746824526945154,-7.812499999999998,31.25,-1.6746824526945154,-7.8125,18.75,1.6746824526945137,-7.8125,31.25,1.6746824526945137,-5.719146934131854,18.75,4.575317547305483,-5.719146934131854,31.25,4.575317547305483,-2.0933530658681447,18.75,6.25,-2.0933530658681447,31.25,6.25
 		}
@@ -532,7 +532,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 74926949, "Model::mesh_1", "Mesh" {
+	Model: 71480855, "Model::mesh_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -547,7 +547,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 75925869, "Geometry::mesh_1", "Mesh" {
+	Geometry: 79555522, "Geometry::mesh_1", "Mesh" {
 		Vertices: *24 {
 			a: 18.75,9.375,6.25,18.75,9.375,-6.25,18.75,-3.125,6.25,18.75,-3.125,-6.25,-18.75,9.375,6.25,-18.75,9.375,-6.25,-18.75,-3.125,6.25,-18.75,-3.125,-6.25
 		}
@@ -598,7 +598,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 72227767, "Model::mesh_2", "Mesh" {
+	Model: 76909784, "Model::mesh_2", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -613,7 +613,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 75936934, "Geometry::mesh_2", "Mesh" {
+	Geometry: 79460772, "Geometry::mesh_2", "Mesh" {
 		Vertices: *24 {
 			a: 18.75,6.25,6.25,18.75,6.25,-6.25,18.75,0,6.25,18.75,0,-6.25,-18.75,6.25,6.25,-18.75,6.25,-6.25,-18.75,0,6.25,-18.75,0,-6.25
 		}
@@ -664,7 +664,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 79545903, "Model::mesh_3", "Mesh" {
+	Model: 71815094, "Model::mesh_3", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -679,7 +679,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 77012270, "Geometry::mesh_3", "Mesh" {
+	Geometry: 72247137, "Geometry::mesh_3", "Mesh" {
 		Vertices: *24 {
 			a: 18.75,6.25,6.25,18.75,6.25,-6.25,18.75,0,6.25,18.75,0,-6.25,-18.75,6.25,6.25,-18.75,6.25,-6.25,-18.75,0,6.25,-18.75,0,-6.25
 		}
@@ -730,7 +730,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 75907612, "Model::mesh_4", "Mesh" {
+	Model: 79580514, "Model::mesh_4", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -745,7 +745,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 73579306, "Geometry::mesh_4", "Mesh" {
+	Geometry: 73995504, "Geometry::mesh_4", "Mesh" {
 		Vertices: *24 {
 			a: 75,6.25,6.25,75,6.25,-6.25,75,0,6.25,75,0,-6.25,-75,6.25,6.25,-75,6.25,-6.25,-75,0,6.25,-75,0,-6.25
 		}
@@ -796,7 +796,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 77836306, "Model::beveled_cuboid", "Mesh" {
+	Model: 76166116, "Model::beveled_cuboid", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -811,7 +811,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 73060291, "Geometry::beveled_cuboid", "Mesh" {
+	Geometry: 71692121, "Geometry::beveled_cuboid", "Mesh" {
 		Vertices: *72 {
 			a: 82.03124999999999,131.25,65.625,82.03124999999999,131.25,-65.625,-82.03124999999999,131.25,65.625,-82.03124999999999,131.25,-65.625,82.03124999999999,-81.25,65.625,82.03124999999999,-81.25,-65.625,-82.03124999999999,-81.25,65.625,-82.03124999999999,-81.25,-65.625,-93.74999999999999,-54.6875,65.625,-93.74999999999999,104.6875,65.625,-93.74999999999999,-54.6875,-65.625,-93.74999999999999,104.6875,-65.625,93.74999999999999,-54.6875,65.625,93.74999999999999,104.6875,65.625,93.74999999999999,-54.6875,-65.625,93.74999999999999,104.6875,-65.625,82.03124999999999,-54.6875,-75,82.03124999999999,104.6875,-75,-82.03124999999999,-54.6875,-75,-82.03124999999999,104.6875,-75,82.03124999999999,-54.6875,75,82.03124999999999,104.6875,75,-82.03124999999999,-54.6875,75,-82.03124999999999,104.6875,75
 		}
@@ -862,7 +862,7 @@ Objects:  {
 			}
 		}
 	}
-	Material: 72311339, "Material::texture.png", "" {
+	Material: 76558470, "Material::texture.png", "" {
 		Version: 102
 		ShadingModel: "lambert"
 		MultiLayer: 0
@@ -873,7 +873,7 @@ Objects:  {
 			P: "Opacity", "double", "Number", "",1
 		}
 	}
-	Texture: 72945680, "Texture::texture.png", "" {
+	Texture: 71649971, "Texture::texture.png", "" {
 		Type: "TextureVideoClip"
 		Version: 202
 		TextureName: "Texture::texture.png"
@@ -885,7 +885,7 @@ Objects:  {
 		Texture_Alpha_Source: "None"
 		Cropping: 0,0,0,0
 	}
-	Video: 79017227, "Video::texture.png", "Clip" {
+	Video: 74715845, "Video::texture.png", "Clip" {
 		Type: "Clip"
 		Properties70:  {
 			P: "Path", "KString", "XRefUrl", "", "/Users/gymna/GameJam2026/McGameJam2026/Assets/Models/texture.png"
@@ -893,9 +893,9 @@ Objects:  {
 		UseMipMap: 0
 		Filename: "/Users/gymna/GameJam2026/McGameJam2026/Assets/Models/texture.png"
 		RelativeFilename: "texture.png"
-		Content: "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAANklEQVR4AeySsQ0AMAzCEo7lKJ5Ne0AqMXTEMzAgYxYkTZmgF0i22S+4wVcuA5UTrxzx4IMHBwAA//+ZutWyAAAABklEQVQDAE+5GCFx6G6dAAAAAElFTkSuQmCC"
+		Content: "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVR4AeySMQoAAAgCzf//uWgOQWj1RoeSQ/YTwqQEFPmJ1R+7QQ4oA0AkxsGuYwAAAP//bxgrewAAAAZJREFUAwAdfEAh9eoqQwAAAABJRU5ErkJggg=="
 	}
-	Material: 77207379, "Material::texture", "" {
+	Material: 78635963, "Material::texture", "" {
 		Version: 102
 		ShadingModel: "lambert"
 		MultiLayer: 0
@@ -906,7 +906,7 @@ Objects:  {
 			P: "Opacity", "double", "Number", "",1
 		}
 	}
-	Texture: 78220155, "Texture::texture", "" {
+	Texture: 79134527, "Texture::texture", "" {
 		Type: "TextureVideoClip"
 		Version: 202
 		TextureName: "Texture::texture"
@@ -918,7 +918,7 @@ Objects:  {
 		Texture_Alpha_Source: "None"
 		Cropping: 0,0,0,0
 	}
-	Video: 79875577, "Video::texture", "Clip" {
+	Video: 70809388, "Video::texture", "Clip" {
 		Type: "Clip"
 		Properties70:  {
 			P: "Path", "KString", "XRefUrl", "", "texture"
@@ -928,7 +928,7 @@ Objects:  {
 		RelativeFilename: ""
 		Content: "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAASElEQVR4AexQQQoAIAgz/6qP0sdWFkF4CT2GQ2WHbchQRPpBhiMRgUFVIcPRm9sEM8+758XRZLfIAiO7PogYvLYCAKqDLzoYAAAA//9uuBd5AAAABklEQVQDADbCUiE17aG1AAAAAElFTkSuQmCC"
 	}
-	Material: 77904807, "Material::texture_1", "" {
+	Material: 76290832, "Material::texture_1", "" {
 		Version: 102
 		ShadingModel: "lambert"
 		MultiLayer: 0
@@ -939,7 +939,7 @@ Objects:  {
 			P: "Opacity", "double", "Number", "",1
 		}
 	}
-	Texture: 70545554, "Texture::texture_1", "" {
+	Texture: 74566241, "Texture::texture_1", "" {
 		Type: "TextureVideoClip"
 		Version: 202
 		TextureName: "Texture::texture_1"
@@ -951,7 +951,7 @@ Objects:  {
 		Texture_Alpha_Source: "None"
 		Cropping: 0,0,0,0
 	}
-	Video: 75382932, "Video::texture_1", "Clip" {
+	Video: 70467019, "Video::texture_1", "Clip" {
 		Type: "Clip"
 		Properties70:  {
 			P: "Path", "KString", "XRefUrl", "", "texture"
@@ -961,7 +961,7 @@ Objects:  {
 		RelativeFilename: ""
 		Content: "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABy0lEQVR4AeyUPU7DQBCFx+ZHgEJDgSiQABlEAw0VHUVScgNuAV0OkA5uQUNNmfT0QBckkCgQLREgBJh8jiZszHqjXZsukT6v1zPz5s0mTiy5z8VtN3WRS5f602nqi6kxNKBNCS5tJGKDmJnHviyZAURViMa7syI29rZ+jbVf05SazspJ5At1SmaADY0PtpOsMXsbi/1sjOVj73fHqS+qEZvT68PlKREbGl+fHtzpKQx2Ydf+TJJ93zoZjYukimJzyVnki/bIDOgmdO21Wqkv2qsSAyoWslZioNZsRr6o2UoMHLV7qS+lDdTnVaLcGvP+I/HyzVXk+Wuw2q4aS2ZGo+eNWuSLKsSNhShic/8pggmgkQ1iQH7nTURr2Ycy8hvAhEso6U8ONHfl+cQyA+YkmLj+EFH481EQ1uZmzeXNQ+qCuiIyAwQRBO5NaGhCDpCjTfc3V8WF5onlMzSgMcRdaB6i2lSfFa2aR00+54+BfMJ/74MMMAlT+ZqjhlqzLsiAKVD2fmJgcgKTEwg6gcOdteiq++j9BlJDrVkYZMAUKHsfbIBJmAjGmSAHqMnnBhtACEFA3AU5QE2eUgZUDHEXmmdbKzFgE9Zn49YfAAAA//925utFAAAABklEQVQDAFK9rlBBDwGXAAAAAElFTkSuQmCC"
 	}
-	Material: 72490467, "Material::texture_2", "" {
+	Material: 78336660, "Material::texture_2", "" {
 		Version: 102
 		ShadingModel: "lambert"
 		MultiLayer: 0
@@ -972,7 +972,7 @@ Objects:  {
 			P: "Opacity", "double", "Number", "",1
 		}
 	}
-	Texture: 78152991, "Texture::texture_2", "" {
+	Texture: 76271685, "Texture::texture_2", "" {
 		Type: "TextureVideoClip"
 		Version: 202
 		TextureName: "Texture::texture_2"
@@ -984,7 +984,7 @@ Objects:  {
 		Texture_Alpha_Source: "None"
 		Cropping: 0,0,0,0
 	}
-	Video: 70558722, "Video::texture_2", "Clip" {
+	Video: 73912789, "Video::texture_2", "Clip" {
 		Type: "Clip"
 		Properties70:  {
 			P: "Path", "KString", "XRefUrl", "", "texture"
@@ -994,7 +994,7 @@ Objects:  {
 		RelativeFilename: ""
 		Content: "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAANklEQVR4AeySsQ0AMAzCEo7lKJ5Ne0AqMXTEMzAgYxYkTZmgF0i22S+4wVcuA5UTrxzx4IMHBwAA//+ZutWyAAAABklEQVQDAE+5GCFx6G6dAAAAAElFTkSuQmCC"
 	}
-	Material: 71358901, "Material::texture_3", "" {
+	Material: 75140620, "Material::texture_3", "" {
 		Version: 102
 		ShadingModel: "lambert"
 		MultiLayer: 0
@@ -1005,7 +1005,7 @@ Objects:  {
 			P: "Opacity", "double", "Number", "",1
 		}
 	}
-	Texture: 76337446, "Texture::texture_3", "" {
+	Texture: 72081648, "Texture::texture_3", "" {
 		Type: "TextureVideoClip"
 		Version: 202
 		TextureName: "Texture::texture_3"
@@ -1017,7 +1017,7 @@ Objects:  {
 		Texture_Alpha_Source: "None"
 		Cropping: 0,0,0,0
 	}
-	Video: 74208587, "Video::texture_3", "Clip" {
+	Video: 77929723, "Video::texture_3", "Clip" {
 		Type: "Clip"
 		Properties70:  {
 			P: "Path", "KString", "XRefUrl", "", "texture"
@@ -1035,115 +1035,115 @@ Objects:  {
 Connections:  {
 
 	;Model::cylinder, Model::RootNode
-	C: "OO",76175186,0
+	C: "OO",71395696,0
 
 	;Geometry::cylinder, Model::cylinder
-	C: "OO",75459092,76175186
+	C: "OO",79591561,71395696
 
 	;Material::texture, Model::cylinder
-	C: "OO",77207379,76175186
+	C: "OO",78635963,71395696
 
 	;Model::cylinder_1, Model::RootNode
-	C: "OO",71256814,0
+	C: "OO",79811441,0
 
 	;Geometry::cylinder_1, Model::cylinder_1
-	C: "OO",79983898,71256814
+	C: "OO",77768154,79811441
 
 	;Material::texture_1, Model::cylinder_1
-	C: "OO",77904807,71256814
+	C: "OO",76290832,79811441
 
 	;Model::mesh, Model::RootNode
-	C: "OO",73159123,0
+	C: "OO",74853839,0
 
 	;Geometry::mesh, Model::mesh
-	C: "OO",74078135,73159123
+	C: "OO",71931361,74853839
 
 	;Material::texture_2, Model::mesh
-	C: "OO",72490467,73159123
+	C: "OO",78336660,74853839
 
 	;Model::cylinder_2, Model::RootNode
-	C: "OO",75576629,0
+	C: "OO",71298446,0
 
 	;Geometry::cylinder_2, Model::cylinder_2
-	C: "OO",70715350,75576629
+	C: "OO",75653251,71298446
 
 	;Material::texture, Model::cylinder_2
-	C: "OO",77207379,75576629
+	C: "OO",78635963,71298446
 
 	;Model::mesh_1, Model::RootNode
-	C: "OO",74926949,0
+	C: "OO",71480855,0
 
 	;Geometry::mesh_1, Model::mesh_1
-	C: "OO",75925869,74926949
+	C: "OO",79555522,71480855
 
 	;Material::texture_2, Model::mesh_1
-	C: "OO",72490467,74926949
+	C: "OO",78336660,71480855
 
 	;Model::mesh_2, Model::RootNode
-	C: "OO",72227767,0
+	C: "OO",76909784,0
 
 	;Geometry::mesh_2, Model::mesh_2
-	C: "OO",75936934,72227767
+	C: "OO",79460772,76909784
 
 	;Material::texture_2, Model::mesh_2
-	C: "OO",72490467,72227767
+	C: "OO",78336660,76909784
 
 	;Model::mesh_3, Model::RootNode
-	C: "OO",79545903,0
+	C: "OO",71815094,0
 
 	;Geometry::mesh_3, Model::mesh_3
-	C: "OO",77012270,79545903
+	C: "OO",72247137,71815094
 
 	;Material::texture_2, Model::mesh_3
-	C: "OO",72490467,79545903
+	C: "OO",78336660,71815094
 
 	;Model::mesh_4, Model::RootNode
-	C: "OO",75907612,0
+	C: "OO",79580514,0
 
 	;Geometry::mesh_4, Model::mesh_4
-	C: "OO",73579306,75907612
+	C: "OO",73995504,79580514
 
 	;Material::texture_2, Model::mesh_4
-	C: "OO",72490467,75907612
+	C: "OO",78336660,79580514
 
 	;Model::beveled_cuboid, Model::RootNode
-	C: "OO",77836306,0
+	C: "OO",76166116,0
 
 	;Geometry::beveled_cuboid, Model::beveled_cuboid
-	C: "OO",73060291,77836306
+	C: "OO",71692121,76166116
 
 	;Material::texture_3, Model::beveled_cuboid
-	C: "OO",71358901,77836306
+	C: "OO",75140620,76166116
 
 	;Texture::texture.png, Material::texture.png
-	C: "OP",72945680,72311339, "DiffuseColor"
+	C: "OP",71649971,76558470, "DiffuseColor"
 
 	;Video::texture.png, Texture::texture.png
-	C: "OO",79017227,72945680
+	C: "OO",74715845,71649971
 
 	;Texture::texture, Material::texture
-	C: "OP",78220155,77207379, "DiffuseColor"
+	C: "OP",79134527,78635963, "DiffuseColor"
 
 	;Video::texture, Texture::texture
-	C: "OO",79875577,78220155
+	C: "OO",70809388,79134527
 
 	;Texture::texture_1, Material::texture_1
-	C: "OP",70545554,77904807, "DiffuseColor"
+	C: "OP",74566241,76290832, "DiffuseColor"
 
 	;Video::texture_1, Texture::texture_1
-	C: "OO",75382932,70545554
+	C: "OO",70467019,74566241
 
 	;Texture::texture_2, Material::texture_2
-	C: "OP",78152991,72490467, "DiffuseColor"
+	C: "OP",76271685,78336660, "DiffuseColor"
 
 	;Video::texture_2, Texture::texture_2
-	C: "OO",70558722,78152991
+	C: "OO",73912789,76271685
 
 	;Texture::texture_3, Material::texture_3
-	C: "OP",76337446,71358901, "DiffuseColor"
+	C: "OP",72081648,75140620, "DiffuseColor"
 
 	;Video::texture_3, Texture::texture_3
-	C: "OO",74208587,76337446
+	C: "OO",77929723,72081648
 }
 
 ; Takes section
