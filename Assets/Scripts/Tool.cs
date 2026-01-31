@@ -44,7 +44,6 @@ public abstract class Tool : MonoBehaviour
         {
             windupAmount += Time.deltaTime;
             transform.localPosition = Vector3.Lerp(heldBasepoint, heldBasepoint + windupOffset, windupAmount / windupMax);
-            Debug.Log(Vector3.Lerp(heldBasepoint, heldBasepoint + windupOffset, windupAmount / windupMax));
         }
     }
 
