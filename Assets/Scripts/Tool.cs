@@ -36,7 +36,7 @@ public abstract class Tool : MonoBehaviour
         // TODO: Lerp to the windup position based on the amount
     }
 
-    public void Throw()
+    public void Throw(Vector3 direction)
     {
         // TODO: Cancel windup if windup isn't held for long enough
         attacking = true;
