@@ -5,14 +5,24 @@ public abstract class Tool : MonoBehaviour
 {
     [SerializeField]
     private float knockback;
+    [SerializeField]
+    private float windupThreshold;
+    [SerializeField]
+    private float windupMax;
+    [SerializeField]
+    private Vector3 windupOffset;
+    [SerializeField]
+    private float baseThrowForce;
+    [SerializeField]
+    private float baseVelocityFactor;
 
     private Rigidbody rb;
 
     private bool held;
-    private Transform heldTransform;
     private Vector3 heldBasepoint;
     private float windupAmount;
     protected bool attacking;
+    private bool thrown;
 
     /// <summary>Perform tool action.</summary>
     public abstract void Use();
@@ -20,28 +30,42 @@ public abstract class Tool : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        attacking = false;
     }
 
-    public void PickUp(Vector3 basepoint, Transform transform)
+    public void PickUp(Vector3 basepoint, Transform parentTransform)
     {
+        // Do not get picked up if already held
+        if (held)
+            return;
+        
         heldBasepoint = basepoint;
-        heldTransform = transform;
-        // TODO: Child to transform
-        // TODO: Transform local position to basepoint
+        
+        held = true;
+        transform.parent = parentTransform;
+        transform.localPosition = heldBasepoint;
     }
 
     public void Windup(float amount)
     {
         windupAmount = amount;
-        // TODO: Lerp to the windup position based on the amount
+        transform.localPosition = Vector3.Lerp(heldBasepoint, windupOffset, amount / windupMax);
     }
 
     public void Throw(Vector3 direction)
     {
-        // TODO: Cancel windup if windup isn't held for long enough
+        // Cancel windup if not held for long enough
+        if (windupAmount < windupThreshold)
+        {
+            // Return to basepoint
+            transform.localPosition = heldBasepoint;
+            return;
+        }
+        
         attacking = true;
-        // TODO: Unchild to heldTransform
-        // TODO: Apply force to object based on windup amount
+        thrown = true;
+        transform.parent = null;
+        rb.AddForce(baseThrowForce * Mathf.Clamp(windupAmount / windupMax, 0, 1) * direction.normalized);
     }
 
     void OnCollisionEnter(Collision collision)
@@ -49,8 +73,8 @@ public abstract class Tool : MonoBehaviour
         Hittable hittable = collision.gameObject.GetComponent<Hittable>();
         if (hittable != null && attacking)
         {
-            // TODO: calculate knockback based on object speed at time of collision
-            collision.gameObject.GetComponent<Hittable>().Hit(knockback, rb.linearVelocity);
+            float velocityFactor = thrown ? baseVelocityFactor * rb.linearVelocity.magnitude : 1;
+            collision.gameObject.GetComponent<Hittable>().Hit(knockback * velocityFactor, rb.linearVelocity);
         }
     }
 }
