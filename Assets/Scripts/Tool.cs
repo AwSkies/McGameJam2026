@@ -5,11 +5,18 @@ public abstract class Tool : MonoBehaviour
     [SerializeField]
     public float knockback;
 
+    private Rigidbody rb;
+
     private float windupAmount;
     protected bool attacking;
 
     /// <summary>Perform tool action.</summary>
     public abstract void Use();
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
 
     public void Windup(float amount)
     {
@@ -19,6 +26,7 @@ public abstract class Tool : MonoBehaviour
 
     public void Throw()
     {
+        // TODO: Cancel windup if windup isn't held for long enough
         attacking = true;
         // TODO: Apply force to object based on windup amount
     }
@@ -29,7 +37,7 @@ public abstract class Tool : MonoBehaviour
         if (hittable != null && attacking)
         {
             // TODO: calculate knockback based on object speed at time of collision
-            collision.gameObject.GetComponent<Hittable>().Hit(knockback);
+            collision.gameObject.GetComponent<Hittable>().Hit(knockback, rb.linearVelocity);
         }
     }
 }
