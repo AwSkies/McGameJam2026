@@ -11,13 +11,15 @@ public class PointCounter : MonoBehaviour
 
     [SerializeField] TMP_Text gameTitle;
 
+    // Game Score and interface for it
+    private int _score;
     public int GamePoints { 
-        get; 
+        get { return _score; }
 
         private set
         {
-            points = value;
-            updateHUD();
+            _score = value;
+            UpdateHUD();
         }
     }
 
