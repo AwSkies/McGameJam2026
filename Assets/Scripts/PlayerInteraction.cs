@@ -25,12 +25,7 @@ public class PlayerInteraction : MonoBehaviour
 
     private void Awake()
     {
-        
-
-    }
-    void Update()
-    {
-        // TODO: Pick up item if being looked at and press interact button (E)
+         // TODO: Pick up item if being looked at and press interact button (E)
         controls.Player.LeftHand.performed += ctx =>
         {
             Debug.Log("bingus");
@@ -99,6 +94,11 @@ public class PlayerInteraction : MonoBehaviour
             }
             */
         };
+
+    }
+    void Update()
+    {
+       
     }
 
     private void PickUpLeft()
