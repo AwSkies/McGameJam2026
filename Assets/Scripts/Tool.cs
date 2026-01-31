@@ -10,6 +10,7 @@ public abstract class Tool : MonoBehaviour
 
     private bool held;
     private Transform heldTransform;
+    private Vector3 heldBasepoint;
     private float windupAmount;
     protected bool attacking;
 
@@ -23,6 +24,8 @@ public abstract class Tool : MonoBehaviour
 
     public void PickUp(Vector3 basepoint, Transform transform)
     {
+        heldBasepoint = basepoint;
+        heldTransform = transform;
         // TODO: Child to transform
         // TODO: Transform local position to basepoint
     }
