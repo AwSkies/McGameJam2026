@@ -9,6 +9,8 @@ public class StartMenu : MonoBehaviour
     // Menu References
     public GameObject startMenu; 
     public GameObject optionMenu;
+    public GameObject HUD;
+
 
     private @PlayerControls controls;
 
@@ -33,6 +35,11 @@ public class StartMenu : MonoBehaviour
         {
             optionMenu.SetActive(false);
         }
+
+        if (HUD != null)
+        {
+            HUD.SetActive(true);
+        }
     }
 
     public void ResumeGame()
@@ -52,14 +59,17 @@ public class StartMenu : MonoBehaviour
         {
             optionMenu.SetActive(false);
         }
+
+        if (HUD != null)
+        {
+            HUD.SetActive(true);
+        }
     }
 
     public void PauseGame()
     {
         isPaused = true;
         Time.timeScale = 0f; // Freeze time
-
-        Debug.Log("Game Paused");
 
         if (optionMenu != null)
         {
@@ -69,12 +79,17 @@ public class StartMenu : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
+
+        if (HUD != null)
+        {
+            HUD.SetActive(false);
+        }
     }
 
     public void QuitGame()
     {
         // This log helps you verify the button worked, even if the window doesn't close immediately
-        Debug.Log("Quit Game button pressed.");
+        Debug.Log("Game is quitting...");
 
         // This command quits the application in a built game (Windows/Mac/Linux executable)
         Application.Quit();

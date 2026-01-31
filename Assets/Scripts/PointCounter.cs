@@ -9,7 +9,7 @@ public class PointCounter : MonoBehaviour
     // Singleton Pattern
     public static PointCounter Instance { get; private set; }
 
-    [SerializeField] TMP_Text gameTitle;
+    [SerializeField] TMP_Text pointText;
 
     // Game Score and interface for it
     private int _score;
@@ -23,9 +23,16 @@ public class PointCounter : MonoBehaviour
         }
     }
 
+    private @PlayerControls controls;
+
+
     // Initialize the Singleton in Awake
     private void Awake()
     {
+        controls = new @PlayerControls();
+        controls.Player.Points.Enable();
+        controls.Player.Points.performed += ctx => AddScore(10); // Example: Add 10 points when the Points action is performed
+
         // If an instance already exists and it's not this one, destroy this one.
         // This enforces that only one PointCounter exists at a time.
         if (Instance != null && Instance != this)
@@ -45,9 +52,9 @@ public class PointCounter : MonoBehaviour
 
     private void UpdateHUD()
     {
-        if (gameTitle != null)
+        if (pointText != null)
         {
-            gameTitle.text = GamePoints.ToString();
+            pointText.text = GamePoints.ToString();
         }
     }
     
