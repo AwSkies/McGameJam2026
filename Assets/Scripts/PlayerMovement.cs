@@ -140,8 +140,6 @@ public class PlayerMovement : MonoBehaviour
         jumpButtonPressedThisFrame = false;
     }
 
-    #region Movement
-
     public void SetMovementDir()
     {
         Vector2 move = controls.Player.Move.ReadValue<Vector2>();
@@ -324,17 +322,4 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    #endregion
-
-    #region Weapons
-
-
-    
-    #endregion
-
-    #region Items
-
-
-
-    #endregion
 }
