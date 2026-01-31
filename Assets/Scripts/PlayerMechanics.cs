@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Xml.Serialization;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,23 +11,32 @@ public class PlayerMechanics : MonoBehaviour
     private @PlayerControls controls;
 
     [SerializeField]
-    private Transform leftHandPosition;
-    [SerializeField]
-    private Transform rightHandPosition;
+    private Transform[] handPos = new Transform[2];
 
-    private Tool [] tools = new Tool[2];
+    private Tool[] tools = new Tool[2];
 
     public Tool tool;
     public Transform player, rightHandContainer, leftHandContainer, playerCam;
 
     public float pickUpRange;
 
-    public bool [] handsFull = new bool[2];
+    public bool[] handsFull = new bool[2];
 
     public bool performed = false;
 
     private void OnEnable() => controls.Enable();
     private void OnDisable() => controls.Disable();
+
+    [SerializeField]
+    private GameObject[] fists = new GameObject[2];
+
+    private void spawnAndPickupFist(int index)
+    {
+        GameObject fist = Instantiate(fists[index], Vector3.down * 100, Quaternion.identity);
+        Tool tool = fist.GetComponent<Tool>();
+        tool.PickUp(handPos[index].position, transform);
+        tools[index] = tool;
+    }
 
     private void ClickStarted(InputAction.CallbackContext ctx, int index)
     {
@@ -33,27 +45,55 @@ public class PlayerMechanics : MonoBehaviour
 
     private void ClickCanceled(InputAction.CallbackContext ctx, int index)
     {
-
-            if (performed == false)
+        //Tapped
+        if (performed == false)
+        {   
+            //If hand has item use item
+            if (handsFull[index] == true)
             {
-                if (handsFull[index] == false)
+                tools[index].Use();
+            }
+            //If hand has no item shoot raycast to detect item on grounf
+            else if (Physics.Raycast(playerCam.position, playerCam.forward, out RaycastHit raycastHit, pickUpRange))
+            {
+                Tool hitTool = raycastHit.collider.gameObject.GetComponent<Tool>();
+                //If tool detected
+                if (hitTool != null)
                 {
-                    Swing(index);
-                }
-                else if (Physics.Raycast(playerCam.position, playerCam.forward, out RaycastHit raycastHit, pickUpRange))
-                {
-                    PickUp(index);
+                    //Delete hand and replace with tool
+                    Destroy(tools[index].gameObject);
+                    hitTool.PickUp(handPos[index].position, transform);
+                    tools[index] = hitTool;
                 }
                 else
                 {
-                    Swing(index);
+                    //Use fist
+                    tools[index].Use();
                 }
             }
+        }
+        //Mb held
+        else
+        {
+            //Hand has item
+            if (handsFull[index] == true)
+            {
+                //Throw item
+                if (tools[index].Throw(playerCam.forward))
+                {
+                    //Replace with fists
+                    spawnAndPickupFist(index);
+                    handsFull[index] = false;
+                }
+            }
+            //No item
             else
             {
-                Drop(index);
-                performed = false;
+                //Swing fist
+                tools[index].Use();
             }
+            performed = false;
+        }
     }
 
     private void ClickPerformed(InputAction.CallbackContext ctx, int index)
@@ -62,13 +102,19 @@ public class PlayerMechanics : MonoBehaviour
 
     }
 
+    private void Start()
+    {
+        spawnAndPickupFist(0);
+        spawnAndPickupFist(1);
+    }
 
     private void Awake()
     {
+
         //Bind controls
         controls = new @PlayerControls();
 
-        
+
 
         //controls.Player.LeftHand.started += ctx => ClickStarted(ctx, 0);
         controls.Player.LeftHand.canceled += ctx => ClickCanceled(ctx, 0);
