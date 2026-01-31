@@ -292,7 +292,7 @@ Transform:
   m_GameObject: {fileID: 744527480}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 400.68164, y: 12.29, z: 173.97018}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -385,6 +385,9 @@ MonoBehaviour:
   handPos:
   - {fileID: 334384210}
   - {fileID: 2074189412}
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 1
   player: {fileID: 744527486}
   playerCam: {fileID: 871723753}
   pickUpRange: 50
@@ -553,7 +556,7 @@ Transform:
   m_GameObject: {fileID: 871723748}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 400.68164, y: 12.29, z: 173.97018}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -647,7 +650,7 @@ Transform:
   m_GameObject: {fileID: 1149833492}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 400.68164, y: 12.29, z: 173.97018}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1030,7 +1033,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -1122,7 +1125,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 395.56, y: 12.52899, z: 173.84921}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1161,8 +1164,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BluntWeapon
   knockback: 0
-  windupThreshold: 0
-  windupMax: 0
+  windupThreshold: 1
+  windupMax: 3
   windupOffset: {x: 0, y: 0, z: 0}
   baseThrowForce: 0
   baseVelocityFactor: 0
@@ -1280,7 +1283,7 @@ Transform:
   m_GameObject: {fileID: 1652389286}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 396.18, y: 12.52899, z: 168.28}
+  m_LocalPosition: {x: 0, y: 1.69, z: 4.11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

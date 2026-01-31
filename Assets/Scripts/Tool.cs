@@ -29,7 +29,7 @@ public abstract class Tool : MonoBehaviour
     /// <summary>Perform tool action.</summary>
     public abstract void Use();
 
-    void Start()
+    void Awake()
     {
         rb = GetComponent<Rigidbody>();
         charging = false;
@@ -43,23 +43,30 @@ public abstract class Tool : MonoBehaviour
         if (charging)
         {
             windupAmount += Time.deltaTime;
-            transform.localPosition = Vector3.Lerp(heldBasepoint, windupOffset, windupAmount / windupMax);
+            transform.localPosition = Vector3.Lerp(heldBasepoint, heldBasepoint + windupOffset, windupAmount / windupMax);
+            Debug.Log(Vector3.Lerp(heldBasepoint, heldBasepoint + windupOffset, windupAmount / windupMax));
         }
     }
 
-    public void PickUp(Vector3 basepoint, Transform parentTransform)
+    public bool PickUp(Vector3 basepoint, Transform parentTransform)
     {
         // Do not get picked up if already held
         if (held)
-            return;
+            return false;
 
         heldBasepoint = basepoint;
 
         held = true;
+
+        gameObject.layer = LayerMask.NameToLayer("Held");
         // Transform tool to held basepoint, facing the correct direction
         transform.parent = parentTransform;
         transform.localPosition = heldBasepoint;
         transform.localEulerAngles = Vector3.zero;
+
+        rb.useGravity = false;
+        rb.isKinematic = true;
+        return true;
     }
 
     public void WindUp()
@@ -86,6 +93,10 @@ public abstract class Tool : MonoBehaviour
         attacking = true;
         thrown = true;
         transform.parent = null;
+        gameObject.layer = LayerMask.NameToLayer("Default");
+
+        rb.useGravity = true;
+        rb.isKinematic = false;
         rb.AddForce(baseThrowForce * Mathf.Clamp(windupAmount / windupMax, 0, 1) * direction.normalized);
         return true;
     }

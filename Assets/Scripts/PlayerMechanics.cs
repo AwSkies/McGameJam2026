@@ -13,6 +13,9 @@ public class PlayerMechanics : MonoBehaviour
     [SerializeField]
     private Transform[] handPos = new Transform[2];
 
+    [SerializeField]
+    private LayerMask layerMask;
+
     private Tool[] tools = new Tool[2];
 
     public Transform player, playerCam;
@@ -33,7 +36,7 @@ public class PlayerMechanics : MonoBehaviour
     {
         GameObject fist = Instantiate(fists[index], Vector3.down * 100, Quaternion.identity);
         Tool tool = fist.GetComponent<Tool>();
-        tool.PickUp(handPos[index].position, transform);
+        tool.PickUp(handPos[index].localPosition, transform);
         tools[index] = tool;
     }
 
@@ -46,29 +49,34 @@ public class PlayerMechanics : MonoBehaviour
     {
         //Tapped
         if (performed == false)
-        {   
+        {
             //If hand has item use item
             if (handsFull[index] == true)
             {
                 tools[index].Use();
             }
             //If hand has no item shoot raycast to detect item on grounf
-            else if (Physics.Raycast(playerCam.position, playerCam.forward, out RaycastHit raycastHit, pickUpRange))
+            else if (Physics.Raycast(playerCam.position, playerCam.forward, out RaycastHit raycastHit, pickUpRange, layerMask))
             {
                 Tool hitTool = raycastHit.collider.gameObject.GetComponent<Tool>();
                 //If tool detected
-                if (hitTool != null)
+                if (hitTool != null && hitTool.PickUp(handPos[index].localPosition, transform))
                 {
                     //Delete hand and replace with tool
                     Destroy(tools[index].gameObject);
-                    hitTool.PickUp(handPos[index].position, transform);
                     tools[index] = hitTool;
+                    handsFull[index] = true;
                 }
                 else
                 {
                     //Use fist
                     tools[index].Use();
                 }
+            }
+            else
+            {
+                //Use fist
+                tools[index].Use();
             }
         }
         //Mb held
@@ -99,7 +107,8 @@ public class PlayerMechanics : MonoBehaviour
     private void ClickPerformed(InputAction.CallbackContext ctx, int index)
     {
         performed = true;
-
+        if (handsFull[index])
+            tools[index].WindUp();
     }
 
     private void Start()
