@@ -1,28 +1,30 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Collider))]
 public abstract class Tool : MonoBehaviour
 {
     [SerializeField]
-    private float knockback;
+    protected float knockback;
     [SerializeField]
-    private float windupThreshold;
+    protected float windupThreshold;
     [SerializeField]
-    private float windupMax;
+    protected float windupMax;
     [SerializeField]
-    private Vector3 windupOffset;
+    protected Vector3 windupOffset;
     [SerializeField]
-    private float baseThrowForce;
+    protected float baseThrowForce;
     [SerializeField]
-    private float baseVelocityFactor;
+    protected float baseVelocityFactor;
 
-    private Rigidbody rb;
+    protected Rigidbody rb;
 
-    private bool held;
-    private Vector3 heldBasepoint;
-    private float windupAmount;
+    protected bool held;
+    protected Vector3 heldBasepoint;
+    protected bool charging;
+    protected float windupAmount;
     protected bool attacking;
-    private bool thrown;
+    protected bool thrown;
 
     /// <summary>Perform tool action.</summary>
     public abstract void Use();
@@ -35,14 +37,23 @@ public abstract class Tool : MonoBehaviour
         thrown = false;
     }
 
+    void Update()
+    {
+        if (charging)
+        {
+            windupAmount += Time.deltaTime;
+            transform.localPosition = Vector3.Lerp(heldBasepoint, windupOffset, windupAmount / windupMax);
+        }
+    }
+
     public void PickUp(Vector3 basepoint, Transform parentTransform)
     {
         // Do not get picked up if already held
         if (held)
             return;
-        
+
         heldBasepoint = basepoint;
-        
+
         held = true;
         // Transform tool to held basepoint, facing the correct direction
         transform.parent = parentTransform;
@@ -50,14 +61,17 @@ public abstract class Tool : MonoBehaviour
         transform.localEulerAngles = Vector3.zero;
     }
 
-    public void Windup(float amount)
+    public void Windup()
     {
-        windupAmount = amount;
-        transform.localPosition = Vector3.Lerp(heldBasepoint, windupOffset, amount / windupMax);
+        windupAmount = 0;
+        charging = true;
     }
 
     public void Throw(Vector3 direction)
     {
+        if (!charging)
+            return;
+
         // Cancel windup if not held for long enough
         if (windupAmount < windupThreshold)
         {
@@ -65,7 +79,8 @@ public abstract class Tool : MonoBehaviour
             transform.localPosition = heldBasepoint;
             return;
         }
-        
+
+        charging = false;
         attacking = true;
         thrown = true;
         transform.parent = null;
