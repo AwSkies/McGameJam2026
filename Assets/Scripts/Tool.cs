@@ -61,7 +61,7 @@ public abstract class Tool : MonoBehaviour
         transform.localEulerAngles = Vector3.zero;
     }
 
-    public void Windup()
+    public void WindUp()
     {
         windupAmount = 0;
         charging = true;
