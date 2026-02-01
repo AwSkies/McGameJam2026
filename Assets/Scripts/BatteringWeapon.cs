@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BluntWeapon : Tool
+public class BatteringWeapon : Tool
 {
     public override void Use()
     {
