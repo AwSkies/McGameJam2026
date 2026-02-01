@@ -1,47 +1,103 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Collider))]
 public abstract class Tool : MonoBehaviour
 {
     [SerializeField]
-    private float knockback;
+    protected float knockback;
+    [SerializeField]
+    protected float windupThreshold;
+    [SerializeField]
+    protected float windupMax;
+    [SerializeField]
+    protected Vector3 windupOffset;
+    [SerializeField]
+    protected float baseThrowForce;
+    [SerializeField]
+    protected float baseVelocityFactor;
 
-    private Rigidbody rb;
+    protected Rigidbody rb;
 
-    private bool held;
-    private Transform heldTransform;
-    private Vector3 heldBasepoint;
-    private float windupAmount;
+    protected bool held;
+    protected Vector3 heldBasepoint;
+    protected bool charging;
+    protected float windupAmount;
     protected bool attacking;
+    protected bool thrown;
 
     /// <summary>Perform tool action.</summary>
     public abstract void Use();
 
-    void Start()
+    void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        charging = false;
+        attacking = false;
+        held = false;
+        thrown = false;
     }
 
-    public void PickUp(Vector3 basepoint, Transform transform)
+    void Update()
     {
+        if (charging)
+        {
+            windupAmount += Time.deltaTime;
+            transform.localPosition = Vector3.Lerp(heldBasepoint, heldBasepoint + windupOffset, windupAmount / windupMax);
+        }
+    }
+
+    public bool PickUp(Vector3 basepoint, Transform parentTransform)
+    {
+        // Do not get picked up if already held
+        if (held)
+            return false;
+
         heldBasepoint = basepoint;
-        heldTransform = transform;
-        // TODO: Child to transform
-        // TODO: Transform local position to basepoint
+
+        held = true;
+
+        gameObject.layer = LayerMask.NameToLayer("Held");
+        // Transform tool to held basepoint, facing the correct direction
+        transform.parent = parentTransform;
+        transform.localPosition = heldBasepoint;
+        transform.localEulerAngles = Vector3.zero;
+
+        rb.useGravity = false;
+        rb.isKinematic = true;
+        return true;
     }
 
-    public void Windup(float amount)
+    public void WindUp()
     {
-        windupAmount = amount;
-        // TODO: Lerp to the windup position based on the amount
+        windupAmount = 0;
+        charging = true;
     }
 
-    public void Throw(Vector3 direction)
+    public bool Throw(Vector3 direction)
     {
-        // TODO: Cancel windup if windup isn't held for long enough
+        if (!charging)
+            return false;
+
+        charging = false;
+
+        // Cancel windup if not held for long enough
+        if (windupAmount < windupThreshold)
+        {
+            // Return to basepoint
+            transform.localPosition = heldBasepoint;
+            return false;
+        }
+
         attacking = true;
-        // TODO: Unchild to heldTransform
-        // TODO: Apply force to object based on windup amount
+        thrown = true;
+        transform.parent = null;
+        gameObject.layer = LayerMask.NameToLayer("Default");
+
+        rb.useGravity = true;
+        rb.isKinematic = false;
+        rb.AddForce(baseThrowForce * Mathf.Clamp(windupAmount / windupMax, 0, 1) * direction.normalized);
+        return true;
     }
 
     void OnCollisionEnter(Collision collision)
@@ -49,8 +105,8 @@ public abstract class Tool : MonoBehaviour
         Hittable hittable = collision.gameObject.GetComponent<Hittable>();
         if (hittable != null && attacking)
         {
-            // TODO: calculate knockback based on object speed at time of collision
-            collision.gameObject.GetComponent<Hittable>().Hit(knockback, rb.linearVelocity);
+            float velocityFactor = thrown ? baseVelocityFactor * rb.linearVelocity.magnitude : 1;
+            collision.gameObject.GetComponent<Hittable>().Hit(knockback * velocityFactor, rb.linearVelocity);
         }
     }
 }
