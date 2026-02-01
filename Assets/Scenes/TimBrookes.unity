@@ -4686,7 +4686,7 @@ MonoBehaviour:
     m_Bits: 1
   player: {fileID: 744527486}
   playerCam: {fileID: 871723753}
-  pickUpRange: 40
+  pickUpRange: 6
   handsFull: 0000
   performed: 0
   fists:
