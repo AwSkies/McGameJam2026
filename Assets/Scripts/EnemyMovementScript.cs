@@ -47,6 +47,8 @@ public class EnemyAIScript : Hittable
     [SerializeField] private float attackCooldown = 1f;
     private bool isOnAttackCooldown;
 
+    private Rigidbody rb;
+
     // fields for hit
     [SerializeField] private float hitForce = 10f;
    
@@ -79,21 +81,21 @@ public class EnemyAIScript : Hittable
         {
             navMeshAgent = GetComponent<NavMeshAgent>();
         }
+
+        rb = GetComponent<Rigidbody>();
     }
 
     public override void Hit(float knockback, Vector3 direction)
     {
         base.Hit(knockback, direction);
-        // TODO: stop ai tracking:w
+        // TODO: stop ai tracking
         
-        //isStopped
-        //canMove
-
         if (health <= 0)
         {
             Die();
             return;
         }
+
 
         navMeshAgent.isStopped = true;
         navMeshAgent.velocity = Vector3.zero;
@@ -103,6 +105,7 @@ public class EnemyAIScript : Hittable
 
         //stunned period
         Invoke(nameof(ResumeMovement), 0.5f); 
+        //base.Hit();
 
     }
 
@@ -195,7 +198,11 @@ public class EnemyAIScript : Hittable
         }
         else if (isPlayerVisible &&isPlayerInRange)
         {
-            Attack();
+            navMeshAgent.isStopped = true;
+            rb.isKinematic = false;
+            Vector3 force = new Vector3(-10, 100, 100);
+            rb.AddForce(force, ForceMode.Impulse);
+            //Attack();
         }
 
     }
