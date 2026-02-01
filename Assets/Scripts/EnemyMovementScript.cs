@@ -5,8 +5,8 @@ using UnityEngine.AI;
 public class EnemyAIScript : MonoBehaviour
 {
     [Header ("Speed")]
-    [SerializeField] private float walkingSpeed;
-    [SerializeField] private float chasingSpeed;
+    [SerializeField] private float walkingSpeed = 3;
+    [SerializeField] private float chasingSpeed = 10;
     bool isChasing;
 
     [Header("References")]
