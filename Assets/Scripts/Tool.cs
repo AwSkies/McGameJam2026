@@ -18,7 +18,6 @@ public abstract class Tool : MonoBehaviour
     [SerializeField]
     protected float baseThrowForce;
     [SerializeField]
-    protected float baseVelocityFactor;
 
     protected Rigidbody rb;
     protected Animator animator;
@@ -119,8 +118,7 @@ public abstract class Tool : MonoBehaviour
         Hittable hittable = collision.gameObject.GetComponent<Hittable>();
         if (hittable != null && attacking)
         {
-            float velocityFactor = thrown ? baseVelocityFactor * rb.linearVelocity.magnitude : 1;
-            collision.gameObject.GetComponent<Hittable>().Hit(knockback * velocityFactor, rb.linearVelocity);
+            collision.gameObject.GetComponent<Hittable>().Hit(knockback, rb.linearVelocity);
         }
     }
 }
