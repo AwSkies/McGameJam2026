@@ -41,6 +41,7 @@ public abstract class Tool : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         animator = GetComponent<Animator>();
         animator.applyRootMotion = false;
+        animator.enabled = false;
         
         charging = false;
         attacking = false;
