@@ -2,6 +2,8 @@ using System.Security.Permissions;
 using UnityEngine;
 using UnityEngine.AI;
 
+
+
 // TODO: Implement HP, dead state, stunned state (ragdoll), despawning, attacking
 
 // extend the Hit method to call base.Hit and then disable the enemy
@@ -11,7 +13,7 @@ using UnityEngine.AI;
 // also we should make the ai stop moving when attacking
 // for the being damaged part, ideally we should just call the player reference and let it handle the being hit part, just leave as todo if it does not exist.
 
-public class EnemyAIScript : Hittable 
+public class EnemyAIScript : MonoBehaviour
 {
     [SerializeField] private int health = 3;
 
@@ -31,7 +33,7 @@ public class EnemyAIScript : Hittable
     [Header("Patrol Settings")]
     [SerializeField] private float patrolRadious = 10f;
     private Vector3 currentPatrolPoint;
-    private bool hasPatrolPoint;
+    private bool hasPatrolPoint; 
 
     [Header("Detection Ranges")]
     [SerializeField] private float visionRange = 20f;
@@ -39,6 +41,14 @@ public class EnemyAIScript : Hittable
 
     private bool isPlayerVisible;
     private bool isPlayerInRange;
+
+    [Header("Attack Settings")]
+    [SerializeField] private float attackCooldown = 1f;
+    private bool isOnAttackCooldown;
+
+    // fields for hit
+    [SerializeField] private float hitForce = 10f;
+   
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -69,11 +79,38 @@ public class EnemyAIScript : Hittable
             navMeshAgent = GetComponent<NavMeshAgent>();
         }
     }
+
     public override void Hit(float knockback, Vector3 direction)
     {
         base.Hit(knockback, direction);
         // TODO: stop ai tracking:w
+        
+        //isStopped
+        //canMove
 
+        if (health <= 0)
+        {
+            Die();
+            return;
+        }
+
+        navMeshAgent.isStopped = true;
+        navMeshAgent.velocity = Vector3.zero;
+        navMeshAgent.enabled = false;
+
+        canMove = false;
+
+        //stunned period
+        Invoke(nameof(ResumeMovement), 0.5f); 
+
+    }
+
+    //stun recovery
+    private void ResumeMovement()
+    {
+        navMeshAgent.enabled = true;
+        navMeshAgent.isStopped = false;
+        canMove = true;
     }
 
     private void DetectPlayer()
@@ -120,6 +157,31 @@ public class EnemyAIScript : Hittable
         }
     }
 
+    //perform attack
+
+    private void Attack()
+    {
+        navMeshAgent.SetDestination(transform.position);
+
+        if (playerTransform != null){
+            playerTransform.LookAt(playerTransform);
+        }
+        if(!isOnAttackCooldown){
+            
+            //implement attack logic
+            
+            StartCoroutine(AttackCooldown());
+        }
+    }
+
+    //attack cooldown
+    private IEnumerator AttackCooldown()
+    {
+        isOnAttackCooldown = true;
+        yield return new WaitForSeconds(attackCooldown);
+        isOnAttackCooldown = false;
+    }
+
     private void UpdateBehaviourState()
     {
         if (!isPlayerVisible && !isPlayerInRange)
@@ -130,12 +192,22 @@ public class EnemyAIScript : Hittable
         {
             Chase();
         }
+        else if (isPlayerVisible &&isPlayerInRange)
+        {
+            Attack();
+        }
 
     }
+
 
     private void Die()
     {
        // Change sprite to ragdoll
+
+
+
+
     }
+
 
 }
