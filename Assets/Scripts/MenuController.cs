@@ -1,47 +1,55 @@
 using UnityEngine;
-using UnityEngine.Audio; // Required for AudioMixer
-using UnityEngine.UI;    // Required for UI elements like Sliders/Toggles
+using UnityEngine.Audio;
+using UnityEngine.UI;
 
 public class StartMenu : MonoBehaviour
 {
+    [Header("Audio Settings")]
     public AudioMixer audioMixer; 
 
-    // Menu References
+    [Header("Menu References")]
     public GameObject startMenu; 
     public GameObject optionMenu;
+    public GameObject tutorialMenu; // <--- NEW: Reference for the Tutorial Panel
     public GameObject HUD;
 
-
     private @PlayerControls controls;
-
-
     private bool isPaused = true;
 
     private void Awake()
     {
         InitControls();
 
-        // Pause the game immediately upon starting
+        // 1. Initial State: Game Frozen, Cursor Visible
         Time.timeScale = 0f;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
-        if (startMenu != null)
-        {
-            startMenu.SetActive(true);
-        }
-
-        if (optionMenu != null)
-        {
-            optionMenu.SetActive(false);
-        }
-
-        if (HUD != null)
-        {
-            HUD.SetActive(true);
-        }
+        // 2. Ensure only Start Menu is visible initially
+        if (startMenu != null) startMenu.SetActive(true);
+        if (optionMenu != null) optionMenu.SetActive(false);
+        if (tutorialMenu != null) tutorialMenu.SetActive(false); // <--- NEW: Ensure Tutorial is hidden on boot
+        if (HUD != null) HUD.SetActive(true);
     }
 
+    // <--- NEW: Call this function from the "Start" button on the Main Menu
+    public void OpenTutorial()
+    {
+        if (startMenu != null)
+        {
+            startMenu.SetActive(false); // Hide Start Menu
+        }
+
+        if (tutorialMenu != null)
+        {
+            tutorialMenu.SetActive(true); // Show Tutorial Menu
+        }
+        
+        // Note: We do NOT set Time.timeScale to 1 yet. 
+        // The game is still "waiting" in the tutorial screen.
+    }
+
+    // <--- MODIFIED: Call this function from the "Play/Continue" button on the Tutorial Menu
     public void ResumeGame()
     {
         isPaused = false;
@@ -50,20 +58,12 @@ public class StartMenu : MonoBehaviour
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
 
-        if (startMenu != null)
-        {
-            startMenu.SetActive(false); // Hide the start menu
-        }
+        // Ensure all menus are closed
+        if (startMenu != null) startMenu.SetActive(false);
+        if (optionMenu != null) optionMenu.SetActive(false);
+        if (tutorialMenu != null) tutorialMenu.SetActive(false); // <--- NEW: Hide Tutorial
 
-        if (optionMenu != null)
-        {
-            optionMenu.SetActive(false);
-        }
-
-        if (HUD != null)
-        {
-            HUD.SetActive(true);
-        }
+        if (HUD != null) HUD.SetActive(true);
     }
 
     public void PauseGame()
@@ -73,28 +73,23 @@ public class StartMenu : MonoBehaviour
 
         if (optionMenu != null)
         {
-            optionMenu.SetActive(true); // Show the menu
+            optionMenu.SetActive(true); // Show the pause/options menu
             
-            // Optional: Unlock cursor so player can click buttons
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
 
-        if (HUD != null)
-        {
-            HUD.SetActive(false);
-        }
+        // Just in case the tutorial was somehow open, force close it on pause
+        if (tutorialMenu != null) tutorialMenu.SetActive(false);
+
+        if (HUD != null) HUD.SetActive(false);
     }
 
     public void QuitGame()
     {
-        // This log helps you verify the button worked, even if the window doesn't close immediately
         Debug.Log("Game is quitting...");
-
-        // This command quits the application in a built game (Windows/Mac/Linux executable)
         Application.Quit();
 
-        // This directive allows the button to stop the game when running inside the Unity Editor
         #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
         #endif
@@ -102,14 +97,14 @@ public class StartMenu : MonoBehaviour
 
     public void ToggleGame()
     {
-            if (isPaused == true)
-            {
-                ResumeGame();
-            }
-            else
-            {
-                PauseGame();
-            }
+        if (isPaused)
+        {
+            ResumeGame();
+        }
+        else
+        {
+            PauseGame();
+        }
     }
 
     private void InitControls()
@@ -119,16 +114,15 @@ public class StartMenu : MonoBehaviour
         controls.Player.Menu.performed += ctx => ToggleGame();
     }
 
+    // --- Settings Helpers ---
+
     public void SetVolume(float volume)
     {
-        // Logarithmic conversion is better for audio sliders (Slider value -80 to 0)
-        // or simple linear if your mixer is set up that way.
-        audioMixer.SetFloat("MasterVolume", volume); 
+        if(audioMixer) audioMixer.SetFloat("MasterVolume", volume); 
     }
 
     public void SetQuality(int qualityIndex)
     {
-        // 0 = Low, 1 = Medium, 2 = High, etc. (Matches Project Settings > Quality)
         QualitySettings.SetQualityLevel(qualityIndex);
     }
 
