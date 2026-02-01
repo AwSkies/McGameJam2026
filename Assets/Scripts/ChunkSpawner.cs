@@ -15,16 +15,20 @@ public class ChunkSpawner : MonoBehaviour
     public GameObject chunksContainerObject;
     private Transform chunksContainerTransform;
 
-    public GameObject itemsContaineObject;
+    // Fixed typo: itemsContaineObject -> itemsContainerObject
+    public GameObject itemsContainerObject;
     private Transform itemsContainerTransform;
 
     [Header("Tuning")]
-    // ADDED: Controls probability of spawning (0.0 = never, 1.0 = always)
+    // Controls probability of spawning (0.0 = never, 1.0 = always)
     [Range(0f, 1f)]
     public float spawnChance = 0.3f; 
 
-    [Range(0.1f, 2.0f)] 
-    public float spawnScale = 0.75f;
+    // --- MODIFIED SECTION ---
+    // Replaced the float scalar with a Vector3 for absolute sizing
+    [Tooltip("The absolute X, Y, Z scale applied to every spawned object.")]
+    public Vector3 targetScale = Vector3.one; 
+    // ------------------------
 
     public bool randomizePerShelf = true;
     public bool randomRotationY = true;
@@ -37,9 +41,9 @@ public class ChunkSpawner : MonoBehaviour
 
     void Start()
     {
-        if (itemsContaineObject != null)
+        if (itemsContainerObject != null)
         {
-            itemsContainerTransform = itemsContaineObject.transform;
+            itemsContainerTransform = itemsContainerObject.transform;
         }
 
         LoadPrefabsFromFolder();
@@ -91,11 +95,10 @@ public class ChunkSpawner : MonoBehaviour
 
             foreach (GameObject shelfObject in shelfObjects)
             {
-                // ADDED: The 30% Chance Check
-                // Random.value returns a float between 0.0 and 1.0
+                // The 30% Chance Check
                 if (Random.value > spawnChance) 
                 {
-                    continue; // Skip this shelf, spawn nothing
+                    continue; 
                 }
 
                 GameObject prefabToSpawn = randomizePerShelf ? GetRandomPrefab() : chunkPrefab;
@@ -113,7 +116,10 @@ public class ChunkSpawner : MonoBehaviour
                     itemsContainerTransform
                 );
 
-                instance.transform.localScale = prefabToSpawn.transform.localScale * spawnScale;
+                // --- MODIFIED SECTION ---
+                // Directly set the local scale to the target vector
+                instance.transform.localScale = targetScale;
+                // ------------------------
             }
         }
     }
@@ -140,18 +146,5 @@ public class ChunkSpawner : MonoBehaviour
         float x = (gridPos.x * cellSize) + (cellSize * 0.5f);
         float z = (gridPos.y * cellSize) + (cellSize * 0.5f);
         return new Vector3(x, 0, z);
-    }
-    
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.yellow;
-        for (int x = 0; x < gridSize.x; x++)
-        {
-            for (int y = 0; y < gridSize.y; y++)
-            {
-                Vector3 center = GridToWorld(new Vector2Int(x, y));
-                Gizmos.DrawWireCube(center, new Vector3(cellSize, 1, cellSize));
-            }
-        }
     }
 }
