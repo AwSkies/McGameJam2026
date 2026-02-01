@@ -89,12 +89,12 @@ public class PlayerMovement : MonoBehaviour
         {
             player = this.transform;
         }
-        //This is for UI, feel free to remove the Start() function.
+        // This is for UI, feel free to remove the Start() function.
         lastPos = player.position;
 
         //Locks mouse and removes cursor
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        // Cursor.lockState = CursorLockMode.Locked;
+        // Cursor.visible = false;
     }
 
     // Update is called once per frame
