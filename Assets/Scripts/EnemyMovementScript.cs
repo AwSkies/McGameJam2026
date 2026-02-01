@@ -2,8 +2,19 @@ using System.Security.Permissions;
 using UnityEngine;
 using UnityEngine.AI;
 
+// TODO: Implement HP, dead state, stunned state (ragdoll), despawning, attacking
+
+// extend the Hit method to call base.Hit and then disable the enemy
+// not sure how to disable the ai, i read online to set the maxSpeed to 0 but that might be too inneficient
+// other solutions ive found just disable the ai module and thats a bad idea
+
+// also we should make the ai stop moving when attacking
+// for the being damaged part, ideally we should just call the player reference and let it handle the being hit part, just leave as todo if it does not exist.
+
 public class EnemyAIScript : Hittable 
 {
+    [SerializeField] private int health = 3;
+
     [Header ("Speed")]
     [SerializeField] private float walkingSpeed = 3;
     [SerializeField] private float chasingSpeed = 10;
@@ -120,6 +131,11 @@ public class EnemyAIScript : Hittable
             Chase();
         }
 
+    }
+
+    private void Die()
+    {
+       // Change sprite to ragdoll
     }
 
 }
