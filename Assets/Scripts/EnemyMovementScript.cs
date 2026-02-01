@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Security.Permissions;
 using UnityEngine;
 using UnityEngine.AI;
@@ -53,7 +54,8 @@ public class EnemyAIScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        setColliderState(false);
+        setRigidbodyState(true);
     }
 
     // Update is called once per frame
@@ -172,6 +174,8 @@ public class EnemyAIScript : MonoBehaviour
             
             StartCoroutine(AttackCooldown());
         }
+
+        
     }
 
     //attack cooldown
@@ -203,10 +207,35 @@ public class EnemyAIScript : MonoBehaviour
     private void Die()
     {
        // Change sprite to ragdoll
+        Destroy(gameObject, 3f);
+        GetComponent<Animator>().enabled = false;
+        setColliderState(true);
+        setRigidbodyState(false);
 
+    }
 
+    void setRigidbodyState(bool state)
+    {
+        Rigidbody[] rigidbodies = GetComponentsInChildren<Rigidbody>();
 
+        foreach(Rigidbody rigidbody in rigidbodies)
+        {
+            rigidbody.isKinematic = state;
+        }
 
+        GetComponent<Rigidbody>().isKinematic = !state;
+    }
+
+    void setColliderState(bool state)
+    {
+        Collider[] colliders = GetComponentsInChildren<Collider>();
+
+        foreach(Collider collider in colliders)
+        {
+            collider.enabled = state;
+        }
+
+        GetComponent<Collider>().enabled = !state;
     }
 
 
