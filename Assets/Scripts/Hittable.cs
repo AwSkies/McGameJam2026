@@ -10,7 +10,7 @@ public class Hittable : MonoBehaviour
         rb = GetComponent<Rigidbody>();
     }
 
-    public void Hit(float knockback, Vector3 direction)
+    public virtual void Hit(float knockback, Vector3 direction)
     {
         // TODO: Get hit and ragdoll, apply force based on knockback value
     }
