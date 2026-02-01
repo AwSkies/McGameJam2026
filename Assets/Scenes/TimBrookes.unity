@@ -14162,7 +14162,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1623327349407846974, guid: cd9bec278d98f48398597274da19b0cd, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2197789175723970149, guid: cd9bec278d98f48398597274da19b0cd, type: 3}
+      propertyPath: m_text
+      value: "W, A, S, D - Movement\nE            - Interact/Buy\nL/R Mouse Button
+        - Use L/R Hand\n\nPunches when your hands are empty\nPicks up the weapon
+        you\u2019re looking at if your hands are empty\nButton throws the weapon
+        you have if you hold it down\n"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2229449734598308806, guid: cd9bec278d98f48398597274da19b0cd, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -321
+      objectReference: {fileID: 0}
+    - target: {fileID: 5036701844836401563, guid: cd9bec278d98f48398597274da19b0cd, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -223
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14177,6 +14192,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3217472292297876584, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
+      propertyPath: m_Mass
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 3217472292297876584, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
+      propertyPath: m_IsKinematic
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6881496892669858102, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
+      propertyPath: playerTransform
+      value: 
+      objectReference: {fileID: 744527486}
+    - target: {fileID: 6881496892669858102, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
+      propertyPath: playerLayerMask.m_Bits
+      value: 2048
+      objectReference: {fileID: 0}
+    - target: {fileID: 7511131351932379554, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7511131351932379554, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 1fb52c80d8e4448388928af5ae39d59f, type: 2}
+    - target: {fileID: 7511131351932379554, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7c9c945f40e144e62a0453930be0165d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -14228,34 +14271,6 @@ PrefabInstance:
     - target: {fileID: 7252176028568934973, guid: c5b4b0affe28c4c8fa45620cf4f9bb28, type: 3}
       propertyPath: m_Name
       value: HUD
-      objectReference: {fileID: 0}
-    - target: {fileID: 3217472292297876584, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
-      propertyPath: m_Mass
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 3217472292297876584, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
-      propertyPath: m_IsKinematic
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6881496892669858102, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
-      propertyPath: playerTransform
-      value: 
-      objectReference: {fileID: 744527486}
-    - target: {fileID: 6881496892669858102, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
-      propertyPath: playerLayerMask.m_Bits
-      value: 2048
-      objectReference: {fileID: 0}
-    - target: {fileID: 7511131351932379554, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7511131351932379554, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 1fb52c80d8e4448388928af5ae39d59f, type: 2}
-    - target: {fileID: 7511131351932379554, guid: 854be0eb05c0b4890b203825824e5543, type: 3}
-      propertyPath: m_ApplyRootMotion
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14567,9 +14582,6 @@ SceneRoots:
   - {fileID: 53914442}
   - {fileID: 1266953395}
   - {fileID: 255647250}
-  - {fileID: 1553988161}
-  - {fileID: 2090719272}
-  - {fileID: 795607997}
-  - {fileID: 1553848037}
   - {fileID: 808706266}
   - {fileID: 1283933150}
+  - {fileID: 2823527539227063303}
