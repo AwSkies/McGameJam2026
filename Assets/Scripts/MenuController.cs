@@ -16,7 +16,7 @@ public class StartMenu : MonoBehaviour
 
     [Header("Timer Settings")] // <--- NEW SECTION
     public TMP_Text timerText; // Drag your UI Text (TMP) here
-    public float startTimeInSeconds = 60f; // Default 60 seconds
+    public float startTimeInSeconds = 120f; // Default 60 seconds
     private float currentTime;
     private bool isTimerRunning = false;
 
