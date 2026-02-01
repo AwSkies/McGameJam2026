@@ -23,6 +23,7 @@ public class ChunkSpawner : MonoBehaviour
     // Controls probability of spawning (0.0 = never, 1.0 = always)
     [Range(0f, 1f)]
     public float spawnChance = 0.3f; 
+    public Vector3 maxAllowedSize = new Vector3(1.5f, 1.5f, 1.5f);
 
     // --- MODIFIED SECTION ---
     // Replaced the float scalar with a Vector3 for absolute sizing
@@ -116,12 +117,57 @@ public class ChunkSpawner : MonoBehaviour
                     itemsContainerTransform
                 );
 
-                // --- MODIFIED SECTION ---
-                // Directly set the local scale to the target vector
-                instance.transform.localScale = targetScale;
+                FitObjectToBox(instance, maxAllowedSize);
                 // ------------------------
             }
         }
+    }
+
+    // Measures how big an asset is and clips to a certain size
+    void FitObjectToBox(GameObject instance, Vector3 maxDimensions)
+    {
+        // 1. Reset scale to 1,1,1 so we get the "native" bounds size
+        instance.transform.localScale = Vector3.one;
+
+        // 2. Get the total bounds of the object (including all children)
+        Bounds bounds = GetTotalBounds(instance);
+
+        // Prevent divide by zero if mesh is missing or zero-sized
+        if (bounds.size == Vector3.zero) return;
+
+        // 3. Calculate how much we need to scale down on each axis to fit
+        float ratioX = maxDimensions.x / bounds.size.x;
+        float ratioY = maxDimensions.y / bounds.size.y;
+        float ratioZ = maxDimensions.z / bounds.size.z;
+
+        // 4. Use the smallest ratio to ensure it fits completely within the box 
+        // without distorting the aspect ratio (Uniform Scaling).
+        float scaleFactor = Mathf.Min(ratioX, ratioY, ratioZ);
+
+        // If you want to allow objects to be SMALLER than the box, 
+        // uncomment the line below (prevents scaling UP small objects).
+        // if (scaleFactor > 1f) scaleFactor = 1f;
+
+        instance.transform.localScale = Vector3.one * scaleFactor;
+    }
+
+    Bounds GetTotalBounds(GameObject obj)
+    {
+        // Get all renderers in the object and its children
+        Renderer[] renderers = obj.GetComponentsInChildren<Renderer>();
+        
+        if (renderers.Length == 0) return new Bounds(obj.transform.position, Vector3.zero);
+
+        // Start with the first renderer's bounds
+        Bounds totalBounds = renderers[0].bounds;
+
+        // Encapsulate the rest
+        for (int i = 1; i < renderers.Length; i++)
+        {
+            totalBounds.Encapsulate(renderers[i].bounds);
+        }
+
+        return totalBounds;
     }
 
     GameObject GetRandomPrefab()
