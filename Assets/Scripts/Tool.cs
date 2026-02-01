@@ -49,7 +49,7 @@ public abstract class Tool : MonoBehaviour
         thrown = false;
     }
 
-    void Update()
+    public void Update()
     {
         if (charging)
         {

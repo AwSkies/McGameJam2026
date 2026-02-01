@@ -100,13 +100,6 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //Set horizontal rotationt to follow main camera. Probably use this for vertical aiming
-        if (Camera.main != null)
-        {
-            float cameraYaw = Camera.main.transform.eulerAngles.y;
-            transform.rotation = Quaternion.Euler(0, cameraYaw, 0);
-        }
-
         moved = player.position - lastPos;
         lastPos = player.position;
         PlayerVel = moved / Time.fixedDeltaTime;
