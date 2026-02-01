@@ -4,7 +4,9 @@ public class Fist : Tool
 {
     public override void Use()
     {
-        BoxCollider collider = GetComponent<BoxCollider>();
+        base.Use();
+        
+        Collider collider = GetComponent<Collider>();
         collider.enabled = true;
 
         // TODO: punch animation
