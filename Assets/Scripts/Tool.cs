@@ -91,6 +91,8 @@ public abstract class Tool : MonoBehaviour
 
         charging = false;
 
+        transform.parent.localPosition = handBasepoint;
+
         // Cancel windup if not held for long enough
         if (windupAmount < windupThreshold)
         {
@@ -101,9 +103,7 @@ public abstract class Tool : MonoBehaviour
 
         attacking = true;
         thrown = true;
-        Transform parent = transform.parent;
         transform.parent = null;
-        parent.localPosition = handBasepoint;
         gameObject.layer = LayerMask.NameToLayer("Default");
 
         animator.enabled = false;
