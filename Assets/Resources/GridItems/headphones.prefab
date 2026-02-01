@@ -50,10 +50,55 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0461a1038b5db463e88272321cb63105, type: 3}
       propertyPath: m_Name
-      value: model
+      value: headphones
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0461a1038b5db463e88272321cb63105, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1951507907103104316}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0461a1038b5db463e88272321cb63105, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1593681983683145990}
   m_SourcePrefab: {fileID: 100100000, guid: 0461a1038b5db463e88272321cb63105, type: 3}
+--- !u!1 &917988402902663423 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 0461a1038b5db463e88272321cb63105, type: 3}
+  m_PrefabInstance: {fileID: 34955980005195182}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &-1951507907103104316
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 917988402902663423}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-1593681983683145990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 917988402902663423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 825ed3d69157ae24a84e01bb7238b640, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  points: 5
