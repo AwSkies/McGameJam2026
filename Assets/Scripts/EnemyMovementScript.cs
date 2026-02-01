@@ -2,7 +2,7 @@ using System.Security.Permissions;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyAIScript : MonoBehaviour
+public class EnemyAIScript : Hittable 
 {
     [Header ("Speed")]
     [SerializeField] private float walkingSpeed = 3;
@@ -57,6 +57,12 @@ public class EnemyAIScript : MonoBehaviour
         {
             navMeshAgent = GetComponent<NavMeshAgent>();
         }
+    }
+    public override void Hit(float knockback, Vector3 direction)
+    {
+        base.Hit(knockback, direction);
+        // TODO: stop ai tracking:w
+
     }
 
     private void DetectPlayer()
