@@ -23,6 +23,12 @@ public class MusicPlayer : MonoBehaviour
         musicDuration = (double)currentClip.samples / currentClip.frequency;
         goalTime = goalTime + musicDuration;
     }*/
+    void Start()
+    {
+        goalTime = AudioSettings.dspTime + 1f;
+
+        PlayScheduledClip();
+    }
 
     // Update is called once per frame
     void Update()
@@ -35,7 +41,7 @@ public class MusicPlayer : MonoBehaviour
 
     private void PlayScheduledClip()
     {
-        //AudioClip currentClip = clips[audioSourceIndex];
+        currentClip = clips[audioSourceIndex];
         audioSources[audioSourceIndex].clip = currentClip;
             audioSources[audioSourceIndex].PlayScheduled(goalTime);
 
