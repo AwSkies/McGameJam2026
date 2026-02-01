@@ -2,17 +2,25 @@ using UnityEngine;
 
 public class Fist : Tool
 {
+    new Collider collider;
+    
+    void Start()
+    {
+        collider = GetComponent<Collider>();
+    }
+    
     public override void Use()
     {
-        base.Use();
-        
-        Collider collider = GetComponent<Collider>();
         collider.enabled = true;
         attacking = true;
 
-        // TODO: punch animation
-        Debug.Log("Used fist");
-        // TODO: disable collider and attacking at end of punch animation
+        base.Use();
+
+        Invoke(nameof(DisableCollision), animator.GetCurrentAnimatorStateInfo(animator.GetLayerIndex("Use Layer")).length);
+    }
+
+    public void DisableCollision()
+    {
         collider.enabled = false;
         attacking = false;
     }
