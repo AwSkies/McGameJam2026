@@ -2,10 +2,13 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(Collider))]
+[RequireComponent(typeof(Animator))]
 public abstract class Tool : MonoBehaviour
 {
     [SerializeField]
     protected float knockback;
+    [SerializeField]
+    protected float damage;
     [SerializeField]
     protected float windupThreshold;
     [SerializeField]
@@ -18,9 +21,9 @@ public abstract class Tool : MonoBehaviour
     protected float baseVelocityFactor;
 
     protected Rigidbody rb;
+    protected Animator animator;
 
     protected bool held;
-    protected Vector3 heldBasepoint;
     protected bool charging;
     protected float windupAmount;
     protected bool attacking;
@@ -32,6 +35,7 @@ public abstract class Tool : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        animator = GetComponent<Animator>();
         charging = false;
         attacking = false;
         held = false;
@@ -43,24 +47,22 @@ public abstract class Tool : MonoBehaviour
         if (charging)
         {
             windupAmount += Time.deltaTime;
-            transform.localPosition = Vector3.Lerp(heldBasepoint, heldBasepoint + windupOffset, windupAmount / windupMax);
+            transform.localPosition = Vector3.Lerp(Vector3.zero, windupOffset, windupAmount / windupMax);
         }
     }
 
-    public bool PickUp(Vector3 basepoint, Transform parentTransform)
+    public bool PickUp(Transform parentTransform)
     {
         // Do not get picked up if already held
         if (held)
             return false;
-
-        heldBasepoint = basepoint;
 
         held = true;
 
         gameObject.layer = LayerMask.NameToLayer("Held");
         // Transform tool to held basepoint, facing the correct direction
         transform.parent = parentTransform;
-        transform.localPosition = heldBasepoint;
+        transform.localPosition = Vector3.zero;
         transform.localEulerAngles = Vector3.zero;
 
         rb.useGravity = false;
@@ -85,7 +87,7 @@ public abstract class Tool : MonoBehaviour
         if (windupAmount < windupThreshold)
         {
             // Return to basepoint
-            transform.localPosition = heldBasepoint;
+            transform.localPosition = Vector3.zero;
             return false;
         }
 

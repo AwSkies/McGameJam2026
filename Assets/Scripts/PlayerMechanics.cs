@@ -36,7 +36,7 @@ public class PlayerMechanics : MonoBehaviour
     {
         GameObject fist = Instantiate(fists[index], Vector3.down * 100, Quaternion.identity);
         Tool tool = fist.GetComponent<Tool>();
-        tool.PickUp(handPos[index].localPosition, transform);
+        tool.PickUp(handPos[index]);
         tools[index] = tool;
     }
 
@@ -60,7 +60,7 @@ public class PlayerMechanics : MonoBehaviour
             {
                 Tool hitTool = raycastHit.collider.gameObject.GetComponent<Tool>();
                 //If tool detected
-                if (hitTool != null && hitTool.PickUp(handPos[index].localPosition, transform))
+                if (hitTool != null && hitTool.PickUp(handPos[index]))
                 {
                     //Delete hand and replace with tool
                     Destroy(tools[index].gameObject);
